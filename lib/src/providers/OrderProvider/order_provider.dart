@@ -212,6 +212,7 @@ class OrderProvider extends ChangeNotifier {
       );
     }
     notifyListeners();
+    return null;
   }
 
   Future<Map<String, dynamic>?> paymentDetails({
@@ -241,6 +242,7 @@ class OrderProvider extends ChangeNotifier {
       );
     }
     notifyListeners();
+    return null;
   }
 
   Future<Map<String, dynamic>?> payment({
@@ -266,6 +268,7 @@ class OrderProvider extends ChangeNotifier {
       );
     }
     notifyListeners();
+    return null;
   }
 
   Future<void> getOrderData({@required String? userId, @required String? status, String searchKey = ""}) async {

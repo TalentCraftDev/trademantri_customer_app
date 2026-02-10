@@ -8,7 +8,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:trapp/config/app_config.dart' as config;
 import 'package:trapp/src/elements/keicy_raised_button.dart';
-import 'package:native_pdf_view/native_pdf_view.dart';
+// import 'package:native_pdf_view/native_pdf_view.dart';
 
 class DocViewView extends StatefulWidget {
   final String? doc;

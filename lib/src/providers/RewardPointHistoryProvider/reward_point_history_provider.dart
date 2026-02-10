@@ -48,9 +48,6 @@ class RewardPointHistoryProvider extends ChangeNotifier {
     List<dynamic> rewardPointListData = _rewardPointHistoryState.rewardPointListData!;
     Map<String, dynamic> rewardPointMetaData = _rewardPointHistoryState.rewardPointMetaData!;
 
-    if (rewardPointListData == null) rewardPointListData = [];
-    if (rewardPointMetaData == null) rewardPointMetaData = Map<String, dynamic>();
-
     try {
       var result = await RewardPointHistoryApiProvider.getRewardPointsByUser(
         userId: userId,

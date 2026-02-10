@@ -31,7 +31,6 @@ class ReverseAuctionStoreProvider extends ChangeNotifier {
     List<dynamic> reverseAuctionStoreListData = _reverseAuctionStoreState.reverseAuctionStoreListData!;
     Map<String, dynamic> reverseAuctionStoreMetaData = _reverseAuctionStoreState.reverseAuctionStoreMetaData!;
     try {
-      if (reverseAuctionStoreListData == null) reverseAuctionStoreListData = [];
       if (reverseAuctionStoreMetaData == null) reverseAuctionStoreMetaData = Map<String, dynamic>();
 
       var result;

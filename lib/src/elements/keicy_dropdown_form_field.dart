@@ -10,10 +10,10 @@ class KeicyDropDownFormField extends FormField<dynamic> {
     @required double? height,
     @required List<dynamic>? menuItems,
     Function(dynamic)? onChangeHandler,
-    bool isDense: true,
-    bool isExpanded: true,
+    bool isDense = true,
+    bool isExpanded = true,
     dynamic value,
-    bool autovalidate: false,
+    bool autovalidate = false,
     FormFieldValidator<dynamic>? onValidateHandler,
     Function(dynamic)? onSaveHandler,
 

@@ -51,7 +51,6 @@ class KeicyRatingBar extends StatefulWidget {
     this.bottomLabelSpacing = 10,
     this.halfStarThreshold = 0.53,
   }) {
-    assert(this.rating != null);
     if (defaultIconData != null)
       this.defaultIconData = defaultIconData;
     else

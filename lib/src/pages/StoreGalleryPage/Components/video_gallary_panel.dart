@@ -118,10 +118,11 @@ class _VideoGallaryPanelState extends State<VideoGallaryPanel> with SingleTicker
                             return Column(
                               children: [
                                 if (videoData["type"] == "youtube")
-                                  YoutubeVideoWidget(
-                                    videoData: videoData,
-                                    index: index,
-                                  )
+                                  // YoutubeVideoWidget(
+                                  //   videoData: videoData,
+                                  //   index: index,
+                                  // )
+                                  const SizedBox.shrink()
                                 else
                                   VideoMediaWidget(
                                     videoData: videoData,

@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:share/share.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:trapp/src/dialogs/index.dart';
 import 'package:trapp/config/app_config.dart' as config;
 import 'package:trapp/src/elements/favorite_icon_widget.dart';

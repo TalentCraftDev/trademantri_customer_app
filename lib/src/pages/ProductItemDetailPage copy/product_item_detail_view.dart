@@ -6,7 +6,7 @@ import 'package:flutter_logs/flutter_logs.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
-import 'package:share/share.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:trapp/config/app_config.dart' as config;
 import 'package:trapp/src/ApiDataProviders/index.dart';
 import 'package:trapp/src/dialogs/index.dart';

@@ -4,7 +4,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:printing/printing.dart';
-import 'package:share/share.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:trapp/config/config.dart';
 import 'package:trapp/src/ApiDataProviders/index.dart';
 import 'package:trapp/src/dialogs/ask_payment_mode.dart';

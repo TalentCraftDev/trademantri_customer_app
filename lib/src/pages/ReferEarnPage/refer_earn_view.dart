@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
-import 'package:share/share.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:trapp/config/app_config.dart' as config;
 import 'package:trapp/src/ApiDataProviders/index.dart';
 import 'package:trapp/src/dialogs/index.dart';
@@ -456,7 +456,7 @@ class _ReferEarnViewState extends State<ReferEarnView> {
 
                   var result = "referral_link";
 
-                  if (result != null && result == "referral_link") {
+                  if (result == "referral_link") {
                     Uri dynamicUrl = await DynamicLinkService.createReferStoreLink(
                       description: referralData["referralDesc"],
                       referralCode: AuthProvider.of(context).authState.userModel!.referralCode,
@@ -464,7 +464,7 @@ class _ReferEarnViewState extends State<ReferEarnView> {
                       appliedFor: "UserToStore",
                     );
                     Share.share(dynamicUrl.toString());
-                  } else if (result != null && result == "store_detail") {
+                  } else if (result == "store_detail") {
                     await ReferralStoreDetailDialog.show(
                       context,
                       formkey: _formkey,

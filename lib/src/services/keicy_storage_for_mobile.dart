@@ -69,7 +69,7 @@ class KeicyStorageForMobile {
   }
 
   String _getValidatedFileName(String fileName) {
-    if (fileName == null || fileName == "") return "${Random().nextInt(10000000).toString()}";
+    if (fileName == "") return "${Random().nextInt(10000000).toString()}";
     var listFileName = fileName.split('.');
     if (listFileName.length == 1) return "${fileName}_${Random().nextInt(10000000).toString()}";
     String extention = listFileName[listFileName.length - 1];

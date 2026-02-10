@@ -388,7 +388,7 @@ class MapPickerState extends State<MapPicker> {
       var addrssResult = response['results'][0];
       var addressComponents = addrssResult['address_components'];
 
-      if (selectedPlacedId != null && selectedPlacedId != "") {
+      if (selectedPlacedId != "") {
         for (var i = 0; i < response['results'].length; i++) {
           if (response['results'][i]["place_id"] == selectedPlacedId) {
             addrssResult = response['results'][i];

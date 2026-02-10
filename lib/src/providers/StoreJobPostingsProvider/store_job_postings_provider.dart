@@ -34,7 +34,6 @@ class StoreJobPostingsProvider extends ChangeNotifier {
     List<dynamic> storeJobPostingsListData = _storeJobPostingsState.storeJobPostingsListData!;
     Map<String, dynamic> storeJobPostingsMetaData = _storeJobPostingsState.storeJobPostingsMetaData!;
     try {
-      if (storeJobPostingsListData == null) storeJobPostingsListData = [];
       if (storeJobPostingsMetaData == null) storeJobPostingsMetaData = Map<String, dynamic>();
 
       var result;

@@ -207,6 +207,7 @@ class KeicyFireStoreDataProvider {
         errorMessage: !(e is Exception || e is Error) ? e.toString() : "",
       );
     }
+    return null;
   }
 
   Future<Map<String, dynamic>> getDocumentsLength({

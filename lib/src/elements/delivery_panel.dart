@@ -285,7 +285,7 @@ class _DeliveryPanelState extends State<DeliveryPanel> {
         String? oldDeliveryPartnerId;
         String? deliveryPartnerId;
 
-        if (oldDeliveryPartnerDetails != null && oldDeliveryPartnerDetails.isNotEmpty) {
+        if (oldDeliveryPartnerDetails.isNotEmpty) {
           oldDeliveryPartnerId = oldDeliveryPartnerDetails["deliveryPartnerId"];
         }
         if (widget.orderModel!.deliveryPartnerDetails != null && widget.orderModel!.deliveryPartnerDetails!.isNotEmpty) {
