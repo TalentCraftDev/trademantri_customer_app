@@ -34,7 +34,7 @@ class LuckyDrawWinnersWidget extends StatefulWidget {
 class _LuckyDrawWinnersWidgetState extends State<LuckyDrawWinnersWidget> {
   LuckyDrawConfig? luckyDrawConfig;
   int _current = 0;
-  final CarouselController _controller = CarouselController();
+  final CarouselSliderController _controller = CarouselSliderController();
   @override
   void initState() {
     deviceWidth = 1.sw;

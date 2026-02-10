@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 import 'dart:convert';
 
 import 'package:firebase_dynamic_links/firebase_dynamic_links.dart';
@@ -26,7 +28,7 @@ class DynamicLinkService {
         packageName: 'com.tradilligence.TradeMantri',
         minimumVersion: 1,
       ),
-      iosParameters: IosParameters(
+      iosParameters: IOSParameters(
         bundleId: 'com.tradilligence.TradeMantri',
         minimumVersion: '1',
         appStoreId: 'your_app_store_id',
@@ -38,12 +40,10 @@ class DynamicLinkService {
       ),
       navigationInfoParameters: NavigationInfoParameters(forcedRedirectEnabled: true),
     );
-    var dynamicUrl = await parameters.buildUrl();
-    ShortDynamicLink shortenedLink = await DynamicLinkParameters.shortenUrl(
-      dynamicUrl,
-      DynamicLinkParametersOptions(
-        shortDynamicLinkPathLength: ShortDynamicLinkPathLength.short,
-      ),
+    final ShortDynamicLink shortenedLink =
+        await FirebaseDynamicLinks.instance.buildShortLink(
+      parameters,
+      shortLinkType: ShortDynamicLinkType.short,
     );
     return shortenedLink.shortUrl;
   }
@@ -67,7 +67,7 @@ class DynamicLinkService {
         packageName: 'com.tradilligence.TradeMantri',
         minimumVersion: 1,
       ),
-      iosParameters: IosParameters(
+      iosParameters: IOSParameters(
         bundleId: 'com.tradilligence.TradeMantri',
         minimumVersion: '1',
         appStoreId: 'your_app_store_id',
@@ -79,12 +79,10 @@ class DynamicLinkService {
       ),
       navigationInfoParameters: NavigationInfoParameters(forcedRedirectEnabled: true),
     );
-    var dynamicUrl = await parameters.buildUrl();
-    ShortDynamicLink shortenedLink = await DynamicLinkParameters.shortenUrl(
-      dynamicUrl,
-      DynamicLinkParametersOptions(
-        shortDynamicLinkPathLength: ShortDynamicLinkPathLength.short,
-      ),
+    final ShortDynamicLink shortenedLink =
+        await FirebaseDynamicLinks.instance.buildShortLink(
+      parameters,
+      shortLinkType: ShortDynamicLinkType.short,
     );
     return shortenedLink.shortUrl;
   }
@@ -107,7 +105,7 @@ class DynamicLinkService {
         packageName: 'com.tradilligence.TradeMantri',
         minimumVersion: 1,
       ),
-      iosParameters: IosParameters(
+      iosParameters: IOSParameters(
         bundleId: 'com.tradilligence.TradeMantri',
         minimumVersion: '1',
         appStoreId: 'your_app_store_id',
@@ -119,12 +117,10 @@ class DynamicLinkService {
       ),
       navigationInfoParameters: NavigationInfoParameters(forcedRedirectEnabled: true),
     );
-    var dynamicUrl = await parameters.buildUrl();
-    ShortDynamicLink shortenedLink = await DynamicLinkParameters.shortenUrl(
-      dynamicUrl,
-      DynamicLinkParametersOptions(
-        shortDynamicLinkPathLength: ShortDynamicLinkPathLength.short,
-      ),
+    final ShortDynamicLink shortenedLink =
+        await FirebaseDynamicLinks.instance.buildShortLink(
+      parameters,
+      shortLinkType: ShortDynamicLinkType.short,
     );
     return shortenedLink.shortUrl;
   }
@@ -147,7 +143,7 @@ class DynamicLinkService {
         packageName: 'com.tradilligence.tradeMantriBiz',
         minimumVersion: 1,
       ),
-      iosParameters: IosParameters(
+      iosParameters: IOSParameters(
         bundleId: 'com.tradilligence.tradeMantriBiz',
         minimumVersion: '1',
         appStoreId: 'your_app_store_id',
@@ -159,12 +155,10 @@ class DynamicLinkService {
       ),
       navigationInfoParameters: NavigationInfoParameters(forcedRedirectEnabled: true),
     );
-    var dynamicUrl = await parameters.buildUrl();
-    ShortDynamicLink shortenedLink = await DynamicLinkParameters.shortenUrl(
-      dynamicUrl,
-      DynamicLinkParametersOptions(
-        shortDynamicLinkPathLength: ShortDynamicLinkPathLength.short,
-      ),
+    final ShortDynamicLink shortenedLink =
+        await FirebaseDynamicLinks.instance.buildShortLink(
+      parameters,
+      shortLinkType: ShortDynamicLinkType.short,
     );
     return shortenedLink.shortUrl;
   }
@@ -184,7 +178,7 @@ class DynamicLinkService {
         packageName: 'com.tradilligence.TradeMantri',
         minimumVersion: 1,
       ),
-      iosParameters: IosParameters(
+      iosParameters: IOSParameters(
         bundleId: 'com.tradilligence.TradeMantri',
         minimumVersion: '1',
         appStoreId: 'your_app_store_id',
@@ -196,12 +190,10 @@ class DynamicLinkService {
       ),
       navigationInfoParameters: NavigationInfoParameters(forcedRedirectEnabled: true),
     );
-    var dynamicUrl = await parameters.buildUrl();
-    ShortDynamicLink shortenedLink = await DynamicLinkParameters.shortenUrl(
-      dynamicUrl,
-      DynamicLinkParametersOptions(
-        shortDynamicLinkPathLength: ShortDynamicLinkPathLength.short,
-      ),
+    final ShortDynamicLink shortenedLink =
+        await FirebaseDynamicLinks.instance.buildShortLink(
+      parameters,
+      shortLinkType: ShortDynamicLinkType.short,
     );
     return shortenedLink.shortUrl;
   }
@@ -221,7 +213,7 @@ class DynamicLinkService {
         packageName: 'com.tradilligence.TradeMantri',
         minimumVersion: 1,
       ),
-      iosParameters: IosParameters(
+      iosParameters: IOSParameters(
         bundleId: 'com.tradilligence.TradeMantri',
         minimumVersion: '1',
         appStoreId: 'your_app_store_id',
@@ -233,12 +225,10 @@ class DynamicLinkService {
       ),
       navigationInfoParameters: NavigationInfoParameters(forcedRedirectEnabled: true),
     );
-    var dynamicUrl = await parameters.buildUrl();
-    ShortDynamicLink shortenedLink = await DynamicLinkParameters.shortenUrl(
-      dynamicUrl,
-      DynamicLinkParametersOptions(
-        shortDynamicLinkPathLength: ShortDynamicLinkPathLength.short,
-      ),
+    final ShortDynamicLink shortenedLink =
+        await FirebaseDynamicLinks.instance.buildShortLink(
+      parameters,
+      shortLinkType: ShortDynamicLinkType.short,
     );
     return shortenedLink.shortUrl;
   }
@@ -258,7 +248,7 @@ class DynamicLinkService {
         packageName: 'com.tradilligence.TradeMantri',
         minimumVersion: 1,
       ),
-      iosParameters: IosParameters(
+      iosParameters: IOSParameters(
         bundleId: 'com.tradilligence.TradeMantri',
         minimumVersion: '1',
         appStoreId: 'your_app_store_id',
@@ -269,20 +259,18 @@ class DynamicLinkService {
       ),
       navigationInfoParameters: NavigationInfoParameters(forcedRedirectEnabled: true),
     );
-    var dynamicUrl = await parameters.buildUrl();
-    ShortDynamicLink shortenedLink = await DynamicLinkParameters.shortenUrl(
-      dynamicUrl,
-      DynamicLinkParametersOptions(
-        shortDynamicLinkPathLength: ShortDynamicLinkPathLength.short,
-      ),
+    final ShortDynamicLink shortenedLink =
+        await FirebaseDynamicLinks.instance.buildShortLink(
+      parameters,
+      shortLinkType: ShortDynamicLinkType.short,
     );
     return shortenedLink.shortUrl;
   }
 
   Future<void> retrieveDynamicLink(BuildContext context, {bool isFirst = false}) async {
     try {
-      FirebaseDynamicLinks.instance.onLink(
-        onSuccess: (PendingDynamicLinkData? dynamicLink) async {
+      FirebaseDynamicLinks.instance.onLink.listen(
+        (PendingDynamicLinkData dynamicLink) async {
           FlutterLogs.logInfo("dynamic_link_service", "retrieveDynamicLink", "on success called");
           _dynamicLinkHandler(context, dynamicLink, isFirst: isFirst, isFrom: "onLink");
         },
@@ -291,7 +279,8 @@ class DynamicLinkService {
             tag: "dynamic_link_service",
             subTag: "retrieveDynamicLink:onError",
             level: LogLevel.ERROR,
-            exception: error,
+            exception: error is Exception ? error : null,
+            error: error is Error ? error : null,
           );
         },
       );

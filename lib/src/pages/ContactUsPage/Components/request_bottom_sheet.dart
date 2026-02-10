@@ -114,7 +114,7 @@ class RequestBottomSheet {
                 alignment: Alignment.bottomCenter,
                 child: NotificationListener<OverscrollIndicatorNotification>(
                   onNotification: (notification) {
-                    notification.disallowGlow();
+                    notification.disallowIndicator();
                     return true;
                   },
                   child: SingleChildScrollView(

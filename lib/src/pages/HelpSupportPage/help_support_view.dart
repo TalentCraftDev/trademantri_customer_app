@@ -64,7 +64,7 @@ class _HelpSupportViewState extends State<HelpSupportView> {
       ),
       body: NotificationListener<OverscrollIndicatorNotification>(
         onNotification: (notification) {
-          notification.disallowGlow();
+          notification.disallowIndicator();
           return true;
         },
         child: SingleChildScrollView(

@@ -93,7 +93,7 @@ class _LanguageItemWidgetState extends State<LanguageItemWidget> with SingleTick
                   width: animation!.value,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.all(Radius.circular(40)),
-                    color: Theme.of(context).accentColor.withOpacity(opacityAnimation!.value),
+                    color: Theme.of(context).colorScheme.secondary.withOpacity(opacityAnimation!.value),
                   ),
                   child: Transform.rotate(
                     angle: rotateCheckAnimation!.value,
@@ -115,13 +115,13 @@ class _LanguageItemWidgetState extends State<LanguageItemWidget> with SingleTick
                     widget.language!.englishName,
                     overflow: TextOverflow.ellipsis,
                     maxLines: 2,
-                    style: Theme.of(context).textTheme.headline6,
+                    style: Theme.of(context).textTheme.titleLarge,
                   ),
                   Text(
                     widget.language!.localName,
                     overflow: TextOverflow.ellipsis,
                     maxLines: 2,
-                    style: Theme.of(context).textTheme.caption,
+                    style: Theme.of(context).textTheme.labelSmall,
                   ),
                 ],
               ),

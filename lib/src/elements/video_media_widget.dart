@@ -288,7 +288,7 @@ class _VideoMediaWidgetState extends State<VideoMediaWidget> {
                           ),
                           Text(
                             "$currentTimeString/$maxTimeString",
-                            style: Theme.of(context).textTheme.overline!.copyWith(color: Colors.white),
+                            style: Theme.of(context).textTheme.labelSmall!.copyWith(color: Colors.white),
                           ),
                           GestureDetector(
                             onTap: () async {
@@ -467,7 +467,7 @@ class _VideoPlayFullScreenState extends State<VideoPlayFullScreen> {
                         ),
                         Text(
                           "$currentTimeString/$maxTimeString",
-                          style: Theme.of(context).textTheme.overline!.copyWith(color: Colors.white),
+                          style: Theme.of(context).textTheme.labelSmall!.copyWith(color: Colors.white),
                         ),
                       ],
                     ),

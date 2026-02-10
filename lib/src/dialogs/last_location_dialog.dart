@@ -68,8 +68,11 @@ class LastLocationDialog {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
-                  FlatButton(
-                    color: config.Colors().mainColor(1),
+                  TextButton(
+                    style: TextButton.styleFrom(
+                      backgroundColor: config.Colors().mainColor(1),
+                      foregroundColor: Colors.white,
+                    ),
                     onPressed: () {
                       Navigator.of(context).pop();
                       currentCallback!();
@@ -80,8 +83,11 @@ class LastLocationDialog {
                       textAlign: TextAlign.center,
                     ),
                   ),
-                  FlatButton(
-                    color: config.Colors().mainColor(1),
+                  TextButton(
+                    style: TextButton.styleFrom(
+                      backgroundColor: config.Colors().mainColor(1),
+                      foregroundColor: Colors.white,
+                    ),
                     onPressed: () {
                       Navigator.of(context).pop();
                       lastCallback!();

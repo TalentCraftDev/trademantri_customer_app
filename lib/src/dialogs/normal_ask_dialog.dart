@@ -22,8 +22,11 @@ class NormalAskDialog {
             textAlign: TextAlign.center,
           ),
           actions: [
-            FlatButton(
-              color: config.Colors().mainColor(1),
+            TextButton(
+              style: TextButton.styleFrom(
+                backgroundColor: config.Colors().mainColor(1),
+                foregroundColor: Colors.white,
+              ),
               onPressed: () {
                 Navigator.of(context).pop();
                 if (callback != null) {
@@ -36,7 +39,7 @@ class NormalAskDialog {
                 textAlign: TextAlign.center,
               ),
             ),
-            FlatButton(
+            TextButton(
               onPressed: () {
                 Navigator.of(context).pop();
               },

@@ -67,7 +67,7 @@ class _RewardPointsHistoryViewState extends State<RewardPointsHistoryView> {
         height: deviceHeight,
         child: NotificationListener<OverscrollIndicatorNotification>(
           onNotification: (notification) {
-            notification.disallowGlow();
+            notification.disallowIndicator();
             return true;
           },
           child: SingleChildScrollView(

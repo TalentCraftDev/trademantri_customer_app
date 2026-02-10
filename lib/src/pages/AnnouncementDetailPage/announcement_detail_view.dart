@@ -80,7 +80,7 @@ class _AnnouncementDetailViewState extends State<AnnouncementDetailView> with Si
         backgroundColor: Colors.white,
         body: NotificationListener<OverscrollIndicatorNotification>(
           onNotification: (notification) {
-            notification.disallowGlow();
+            notification.disallowIndicator();
             return false;
           },
           child: SingleChildScrollView(

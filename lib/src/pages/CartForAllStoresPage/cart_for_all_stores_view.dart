@@ -82,7 +82,7 @@ class _CartForAllStoresViewState extends State<CartForAllStoresView> with Single
       body: Consumer<CartProvider>(builder: (context, cartProvider, _) {
         return NotificationListener<OverscrollIndicatorNotification>(
           onNotification: (notification) {
-            notification.disallowGlow();
+            notification.disallowIndicator();
             return true;
           },
           child: SingleChildScrollView(
@@ -306,15 +306,18 @@ class _CartForAllStoresViewState extends State<CartForAllStoresView> with Single
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.end,
                       children: [
-                        FlatButton(
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(heightDp * 6)),
-                          padding: EdgeInsets.symmetric(horizontal: widthDp * 10, vertical: heightDp * 0),
+                        TextButton(
+                          style: TextButton.styleFrom(
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(heightDp * 6)),
+                            padding: EdgeInsets.symmetric(horizontal: widthDp * 10, vertical: heightDp * 0),
+                            backgroundColor: Colors.grey.withOpacity(0.3),
+                            foregroundColor: Colors.black,
+                          ),
                           onPressed: () {
                             setState(() {
                               _openState[storeId] = !_openState[storeId];
                             });
                           },
-                          color: Colors.grey.withOpacity(0.3),
                           child: Text(
                             _openState[storeId] ? "Show Less Items" : "Show More Items",
                             style: TextStyle(fontSize: fontSp * 12, color: Colors.black),

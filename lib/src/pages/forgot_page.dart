@@ -134,7 +134,7 @@ class _ForgotPageState extends State<ForgotPage> {
                   child: Container(
                     width: deviceWidth,
                     height: heightDp1 * 250,
-                    decoration: BoxDecoration(color: Theme.of(context).accentColor),
+                    decoration: BoxDecoration(color: Theme.of(context).colorScheme.secondary),
                   ),
                 ),
                 Positioned(
@@ -147,7 +147,7 @@ class _ForgotPageState extends State<ForgotPage> {
                       SizedBox(height: heightDp1 * 20),
                       Text(
                         S.of(context).i_forgot_password,
-                        style: Theme.of(context).textTheme.headline2!.merge(TextStyle(color: Theme.of(context).primaryColor)),
+                        style: Theme.of(context).textTheme.headlineMedium!.merge(TextStyle(color: Theme.of(context).primaryColor)),
                       ),
                       SizedBox(height: heightDp1 * 20),
                       Container(
@@ -176,7 +176,7 @@ class _ForgotPageState extends State<ForgotPage> {
                                 keyboardType: TextInputType.emailAddress,
                                 decoration: InputDecoration(
                                   labelText: "Email / Mobile",
-                                  labelStyle: TextStyle(color: Theme.of(context).accentColor),
+                                  labelStyle: TextStyle(color: Theme.of(context).colorScheme.secondary),
                                   contentPadding: EdgeInsets.all(12),
                                   hintText: '',
                                   hintStyle: TextStyle(
@@ -184,7 +184,7 @@ class _ForgotPageState extends State<ForgotPage> {
                                   ),
                                   prefixIcon: Icon(
                                     Icons.alternate_email,
-                                    color: Theme.of(context).accentColor,
+                                    color: Theme.of(context).colorScheme.secondary,
                                   ),
                                   border: OutlineInputBorder(
                                     borderSide: BorderSide(
@@ -211,7 +211,7 @@ class _ForgotPageState extends State<ForgotPage> {
                                   S.of(context).send_password_otp,
                                   style: TextStyle(color: Theme.of(context).primaryColor),
                                 ),
-                                color: Theme.of(context).accentColor,
+                                color: Theme.of(context).colorScheme.secondary,
                                 onPressed: () {
                                   _onLoginButtonPressed();
                                 },

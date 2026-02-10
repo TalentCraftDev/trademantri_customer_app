@@ -62,7 +62,6 @@ class _FullImageWidgetState extends State<FullImageWidget> {
                   width: MediaQuery.of(context).size.width,
                   fit: BoxFit.fitWidth,
                   mode: ExtendedImageMode.gesture,
-                  enableMemoryCache: true,
                   loadStateChanged: (ExtendedImageState state) {
                     if (state.extendedImageLoadState == LoadState.loading) {
                       return Center(
@@ -132,7 +131,6 @@ class _FullImageWidgetState extends State<FullImageWidget> {
                   width: MediaQuery.of(context).size.width,
                   fit: BoxFit.fitWidth,
                   mode: ExtendedImageMode.gesture,
-                  enableMemoryCache: true,
                   initGestureConfigHandler: (state) {
                     return GestureConfig(
                       minScale: 0.9,

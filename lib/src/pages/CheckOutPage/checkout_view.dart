@@ -361,7 +361,7 @@ class _CheckoutViewState extends State<CheckoutView> {
 
           return NotificationListener<OverscrollIndicatorNotification>(
             onNotification: (notification) {
-              notification.disallowGlow();
+              notification.disallowIndicator();
               return true;
             },
             child: SingleChildScrollView(

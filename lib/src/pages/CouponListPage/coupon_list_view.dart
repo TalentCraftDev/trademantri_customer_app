@@ -552,7 +552,7 @@ class _CouponListViewState extends State<CouponListView> with SingleTickerProvid
 
     return NotificationListener<OverscrollIndicatorNotification>(
       onNotification: (notification) {
-        notification.disallowGlow();
+        notification.disallowIndicator();
         return true;
       },
       child: SmartRefresher(

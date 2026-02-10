@@ -320,7 +320,7 @@ class _GraphWidgetState extends State<GraphWidget> {
         spots: orderSpots,
         isCurved: false,
         barWidth: 2,
-        colors: [config.Colors().mainColor(1)],
+        color: config.Colors().mainColor(1),
         dotData: FlDotData(
           show: true,
           getDotPainter: (spot, percent, barData, index) {
@@ -340,7 +340,7 @@ class _GraphWidgetState extends State<GraphWidget> {
           // gradientColorStops: [0.5, 1.0],
           // gradientFrom: const Offset(0, 0),
           // gradientTo: const Offset(0, 1),
-          colors: [Colors.transparent],
+          color: Colors.transparent,
           spotsLine: BarAreaSpotsLine(
             show: true,
             flLineStyle: FlLine(
@@ -443,9 +443,10 @@ class _GraphWidgetState extends State<GraphWidget> {
                             );
                           }).toList();
                         },
-                        touchCallback: (LineTouchResponse lineTouch) {
-                          // if (lineTouch.lineBarSpots!.length == 1 && lineTouch.touchInput is! FlLongPressEnd && lineTouch.touchInput is! FlPanEnd) {
-                          if (lineTouch.lineBarSpots!.length == 1 && lineTouch.clickHappened) {
+                        touchCallback: (FlTouchEvent event, LineTouchResponse? lineTouch) {
+                          if (lineTouch?.lineBarSpots != null &&
+                              lineTouch!.lineBarSpots!.length == 1 &&
+                              event is FlTapUpEvent) {
                             setState(() {
                               _currentDotIndex = lineTouch.lineBarSpots![0].spotIndex;
                             });
@@ -459,9 +460,15 @@ class _GraphWidgetState extends State<GraphWidget> {
                       minY: minValue,
                       maxY: maxValue,
                       titlesData: FlTitlesData(
-                        bottomTitles: SideTitles(showTitles: false),
-                        leftTitles: SideTitles(showTitles: false),
-                        rightTitles: SideTitles(showTitles: false),
+                        bottomTitles: AxisTitles(
+                          sideTitles: SideTitles(showTitles: false),
+                        ),
+                        leftTitles: AxisTitles(
+                          sideTitles: SideTitles(showTitles: false),
+                        ),
+                        rightTitles: AxisTitles(
+                          sideTitles: SideTitles(showTitles: false),
+                        ),
                       ),
                       gridData: FlGridData(show: false),
                     ),

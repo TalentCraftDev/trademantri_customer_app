@@ -229,7 +229,7 @@ class _OrderAssistantViewState extends State<OrderAssistantView> {
                 textAlign: TextAlign.center,
               ),
               actions: [
-                FlatButton(
+                TextButton(
                   onPressed: () {
                     Navigator.of(context).pop(true);
                   },
@@ -239,7 +239,7 @@ class _OrderAssistantViewState extends State<OrderAssistantView> {
                     textAlign: TextAlign.center,
                   ),
                 ),
-                FlatButton(
+                TextButton(
                   onPressed: () {
                     Navigator.of(context).pop(false);
                   },
@@ -397,7 +397,7 @@ class _OrderAssistantViewState extends State<OrderAssistantView> {
   Widget _mainPanel() {
     return NotificationListener<OverscrollIndicatorNotification>(
       onNotification: (notification) {
-        notification.disallowGlow();
+        notification.disallowIndicator();
         return true;
       },
       child: SingleChildScrollView(

@@ -111,7 +111,7 @@ class _PaymentLinkDetailViewState extends State<PaymentLinkDetailView> with Sing
         ),
         body: NotificationListener<OverscrollIndicatorNotification>(
           onNotification: (notification) {
-            notification.disallowGlow();
+            notification.disallowIndicator();
             return false;
           },
           child: SingleChildScrollView(

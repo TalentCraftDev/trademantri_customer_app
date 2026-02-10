@@ -367,7 +367,7 @@ class _FavoriteListViewState extends State<FavoriteListView> with SingleTickerPr
         Expanded(
           child: NotificationListener<OverscrollIndicatorNotification>(
             onNotification: (notification) {
-              notification.disallowGlow();
+              notification.disallowIndicator();
               return true;
             },
             child: SmartRefresher(

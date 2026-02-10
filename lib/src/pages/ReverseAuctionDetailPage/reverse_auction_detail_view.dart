@@ -221,7 +221,7 @@ class _ReverseAuctionDetailViewState extends State<ReverseAuctionDetailView> {
 
     return NotificationListener<OverscrollIndicatorNotification>(
       onNotification: (notification) {
-        notification.disallowGlow();
+        notification.disallowIndicator();
         return true;
       },
       child: SingleChildScrollView(

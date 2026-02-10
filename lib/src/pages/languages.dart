@@ -24,7 +24,7 @@ class _LanguagesWidgetState extends State<LanguagesWidget> {
         centerTitle: true,
         title: Text(
           'Languages',
-          style: Theme.of(context).textTheme.headline6!.merge(TextStyle(letterSpacing: 1.3)),
+          style: Theme.of(context).textTheme.titleLarge!.merge(TextStyle(letterSpacing: 1.3)),
         ),
         actions: <Widget>[
           CartOfAllStoresWidget(),

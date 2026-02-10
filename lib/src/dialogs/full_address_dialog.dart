@@ -33,8 +33,11 @@ class FullAddressDialog {
           contentPadding: content == "" ? EdgeInsets.zero : EdgeInsets.fromLTRB(24.0, 20.0, 24.0, 24.0),
           actions: [
             if (location != null)
-              FlatButton(
-                color: config.Colors().mainColor(1),
+              TextButton(
+                style: TextButton.styleFrom(
+                  backgroundColor: config.Colors().mainColor(1),
+                  foregroundColor: Colors.white,
+                ),
                 onPressed: () {
                   Navigator.of(context).pop();
                   MapsSheet.show(
@@ -53,8 +56,11 @@ class FullAddressDialog {
                   textAlign: TextAlign.center,
                 ),
               ),
-            FlatButton(
-              color: config.Colors().mainColor(1),
+            TextButton(
+              style: TextButton.styleFrom(
+                backgroundColor: config.Colors().mainColor(1),
+                foregroundColor: Colors.white,
+              ),
               onPressed: () {
                 Navigator.of(context).pop();
               },

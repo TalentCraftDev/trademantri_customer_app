@@ -95,7 +95,7 @@ class _ContactUsViewState extends State<ContactUsView> {
       ),
       body: NotificationListener<OverscrollIndicatorNotification>(
         onNotification: (notification) {
-          notification.disallowGlow();
+          notification.disallowIndicator();
           return true;
         },
         child: SingleChildScrollView(

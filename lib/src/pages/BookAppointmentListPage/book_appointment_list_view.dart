@@ -378,7 +378,7 @@ class _BookAppointmentListViewState extends State<BookAppointmentListView> with 
         Expanded(
           child: NotificationListener<OverscrollIndicatorNotification>(
             onNotification: (notification) {
-              notification.disallowGlow();
+              notification.disallowIndicator();
               return true;
             },
             child: SmartRefresher(

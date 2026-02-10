@@ -145,7 +145,7 @@ class _MyJobDetailViewState extends State<MyJobDetailView> with SingleTickerProv
               Expanded(
                 child: NotificationListener<OverscrollIndicatorNotification>(
                   onNotification: (notification) {
-                    notification.disallowGlow();
+                    notification.disallowIndicator();
                     return false;
                   },
                   child: SingleChildScrollView(

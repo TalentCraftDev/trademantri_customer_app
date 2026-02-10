@@ -203,7 +203,7 @@ class _SignUpWidgetState extends State<SignUpWidget> {
                 child: Container(
                   width: deviceWidth,
                   height: heightDp1 * 250,
-                  decoration: BoxDecoration(color: Theme.of(context).accentColor),
+                  decoration: BoxDecoration(color: Theme.of(context).colorScheme.secondary),
                 ),
               ),
               Positioned(
@@ -220,7 +220,7 @@ class _SignUpWidgetState extends State<SignUpWidget> {
                         SizedBox(height: heightDp1 * 20),
                         Text(
                           'Let\'s Start with register!',
-                          style: Theme.of(context).textTheme.headline2!.merge(TextStyle(color: Theme.of(context).primaryColor)),
+                          style: Theme.of(context).textTheme.headlineMedium!.merge(TextStyle(color: Theme.of(context).primaryColor)),
                         ),
                         SizedBox(height: heightDp1 * 20),
                         Container(
@@ -245,11 +245,11 @@ class _SignUpWidgetState extends State<SignUpWidget> {
                                   validator: (input) => input!.length < 1 ? S.of(context).input_first_name : null,
                                   decoration: InputDecoration(
                                     labelText: "First Name",
-                                    labelStyle: TextStyle(color: Theme.of(context).accentColor),
+                                    labelStyle: TextStyle(color: Theme.of(context).colorScheme.secondary),
                                     contentPadding: EdgeInsets.all(12),
                                     hintText: '',
                                     hintStyle: TextStyle(color: Theme.of(context).focusColor.withOpacity(0.7)),
-                                    prefixIcon: Icon(Icons.person_rounded, color: Theme.of(context).accentColor),
+                                    prefixIcon: Icon(Icons.person_rounded, color: Theme.of(context).colorScheme.secondary),
                                     border: OutlineInputBorder(borderSide: BorderSide(color: Theme.of(context).focusColor.withOpacity(0.2))),
                                     focusedBorder: OutlineInputBorder(borderSide: BorderSide(color: Theme.of(context).focusColor.withOpacity(0.5))),
                                     enabledBorder: OutlineInputBorder(borderSide: BorderSide(color: Theme.of(context).focusColor.withOpacity(0.2))),
@@ -267,11 +267,11 @@ class _SignUpWidgetState extends State<SignUpWidget> {
                                   validator: (input) => input!.length < 1 ? S.of(context).input_last_name : null,
                                   decoration: InputDecoration(
                                     labelText: "Last Name",
-                                    labelStyle: TextStyle(color: Theme.of(context).accentColor),
+                                    labelStyle: TextStyle(color: Theme.of(context).colorScheme.secondary),
                                     contentPadding: EdgeInsets.all(12),
                                     hintText: '',
                                     hintStyle: TextStyle(color: Theme.of(context).focusColor.withOpacity(0.7)),
-                                    prefixIcon: Icon(Icons.person_outline, color: Theme.of(context).accentColor),
+                                    prefixIcon: Icon(Icons.person_outline, color: Theme.of(context).colorScheme.secondary),
                                     border: OutlineInputBorder(borderSide: BorderSide(color: Theme.of(context).focusColor.withOpacity(0.2))),
                                     focusedBorder: OutlineInputBorder(borderSide: BorderSide(color: Theme.of(context).focusColor.withOpacity(0.5))),
                                     enabledBorder: OutlineInputBorder(borderSide: BorderSide(color: Theme.of(context).focusColor.withOpacity(0.2))),
@@ -289,11 +289,11 @@ class _SignUpWidgetState extends State<SignUpWidget> {
                                   validator: (input) => !KeicyValidators.isValidEmail(input!) ? S.of(context).should_be_a_valid_email : null,
                                   decoration: InputDecoration(
                                     labelText: "Email",
-                                    labelStyle: TextStyle(color: Theme.of(context).accentColor),
+                                    labelStyle: TextStyle(color: Theme.of(context).colorScheme.secondary),
                                     contentPadding: EdgeInsets.all(12),
                                     hintText: '',
                                     hintStyle: TextStyle(color: Theme.of(context).focusColor.withOpacity(0.7)),
-                                    prefixIcon: Icon(Icons.alternate_email, color: Theme.of(context).accentColor),
+                                    prefixIcon: Icon(Icons.alternate_email, color: Theme.of(context).colorScheme.secondary),
                                     border: OutlineInputBorder(borderSide: BorderSide(color: Theme.of(context).focusColor.withOpacity(0.2))),
                                     focusedBorder: OutlineInputBorder(borderSide: BorderSide(color: Theme.of(context).focusColor.withOpacity(0.5))),
                                     enabledBorder: OutlineInputBorder(borderSide: BorderSide(color: Theme.of(context).focusColor.withOpacity(0.2))),
@@ -311,11 +311,11 @@ class _SignUpWidgetState extends State<SignUpWidget> {
                                   validator: (input) => (input!.length != 10 || !isNumbers(input)) ? S.of(context).not_a_valid_phone : null,
                                   decoration: InputDecoration(
                                     labelText: "Mobile Number",
-                                    labelStyle: TextStyle(color: Theme.of(context).accentColor),
+                                    labelStyle: TextStyle(color: Theme.of(context).colorScheme.secondary),
                                     contentPadding: EdgeInsets.all(12),
                                     hintText: '',
                                     hintStyle: TextStyle(color: Theme.of(context).focusColor.withOpacity(0.7)),
-                                    prefixIcon: Icon(Icons.phone_android_outlined, color: Theme.of(context).accentColor),
+                                    prefixIcon: Icon(Icons.phone_android_outlined, color: Theme.of(context).colorScheme.secondary),
                                     border: OutlineInputBorder(borderSide: BorderSide(color: Theme.of(context).focusColor.withOpacity(0.2))),
                                     focusedBorder: OutlineInputBorder(borderSide: BorderSide(color: Theme.of(context).focusColor.withOpacity(0.5))),
                                     enabledBorder: OutlineInputBorder(borderSide: BorderSide(color: Theme.of(context).focusColor.withOpacity(0.2))),
@@ -332,11 +332,11 @@ class _SignUpWidgetState extends State<SignUpWidget> {
                                   // validator: (input) => (input!.length != 10 || !isNumbers(input)) ? S.of(context).not_a_valid_phone : null,
                                   decoration: InputDecoration(
                                     labelText: "Date of birth",
-                                    labelStyle: TextStyle(color: Theme.of(context).accentColor),
+                                    labelStyle: TextStyle(color: Theme.of(context).colorScheme.secondary),
                                     contentPadding: EdgeInsets.all(12),
                                     hintText: '',
                                     hintStyle: TextStyle(color: Theme.of(context).focusColor.withOpacity(0.7)),
-                                    prefixIcon: Icon(Icons.event, color: Theme.of(context).accentColor),
+                                    prefixIcon: Icon(Icons.event, color: Theme.of(context).colorScheme.secondary),
                                     border: OutlineInputBorder(borderSide: BorderSide(color: Theme.of(context).focusColor.withOpacity(0.2))),
                                     focusedBorder: OutlineInputBorder(borderSide: BorderSide(color: Theme.of(context).focusColor.withOpacity(0.5))),
                                     enabledBorder: OutlineInputBorder(borderSide: BorderSide(color: Theme.of(context).focusColor.withOpacity(0.2))),
@@ -378,12 +378,12 @@ class _SignUpWidgetState extends State<SignUpWidget> {
                                   obscureText: passwordObscureText,
                                   decoration: InputDecoration(
                                     labelText: "Password",
-                                    labelStyle: TextStyle(color: Theme.of(context).accentColor),
+                                    labelStyle: TextStyle(color: Theme.of(context).colorScheme.secondary),
                                     contentPadding: EdgeInsets.all(12),
                                     hintText: '••••••••••••',
                                     errorMaxLines: 2,
                                     hintStyle: TextStyle(color: Theme.of(context).focusColor.withOpacity(0.7)),
-                                    prefixIcon: Icon(Icons.lock_outline, color: Theme.of(context).accentColor),
+                                    prefixIcon: Icon(Icons.lock_outline, color: Theme.of(context).colorScheme.secondary),
                                     suffixIcon: GestureDetector(
                                       onTap: () {
                                         setState(() {
@@ -427,12 +427,12 @@ class _SignUpWidgetState extends State<SignUpWidget> {
                                   obscureText: confirmObscureText,
                                   decoration: InputDecoration(
                                     labelText: "Confirm Password",
-                                    labelStyle: TextStyle(color: Theme.of(context).accentColor),
+                                    labelStyle: TextStyle(color: Theme.of(context).colorScheme.secondary),
                                     contentPadding: EdgeInsets.all(12),
                                     hintText: '••••••••••••',
                                     errorMaxLines: 2,
                                     hintStyle: TextStyle(color: Theme.of(context).focusColor.withOpacity(0.7)),
-                                    prefixIcon: Icon(Icons.lock_outline, color: Theme.of(context).accentColor),
+                                    prefixIcon: Icon(Icons.lock_outline, color: Theme.of(context).colorScheme.secondary),
                                     suffixIcon: GestureDetector(
                                       onTap: () {
                                         setState(() {
@@ -469,13 +469,13 @@ class _SignUpWidgetState extends State<SignUpWidget> {
                                     S.of(context).register,
                                     style: TextStyle(color: Theme.of(context).primaryColor),
                                   ),
-                                  color: Theme.of(context).accentColor,
+                                  color: Theme.of(context).colorScheme.secondary,
                                   onPressed: () {
                                     _onSignUpButtonPressed();
                                   },
                                 ),
                                 SizedBox(height: 10),
-                                FlatButton(
+                                TextButton(
                                   onPressed: () {
                                     Navigator.of(context).pushReplacement(
                                       MaterialPageRoute(
@@ -483,7 +483,7 @@ class _SignUpWidgetState extends State<SignUpWidget> {
                                       ),
                                     );
                                   },
-                                  textColor: Theme.of(context).hintColor,
+                                  style: TextButton.styleFrom(foregroundColor: Theme.of(context).hintColor),
                                   child: Text('I have account? Back to login'),
                                 )
                               ],

@@ -70,8 +70,11 @@ class NoInAppPaymentDialog {
                   //     textAlign: TextAlign.center,
                   //   ),
                   // ),
-                  FlatButton(
-                    color: config.Colors().mainColor(1),
+                  TextButton(
+                    style: TextButton.styleFrom(
+                      backgroundColor: config.Colors().mainColor(1),
+                      foregroundColor: Colors.white,
+                    ),
                     onPressed: () {
                       Navigator.of(context).pop();
                       if (proceedCallback != null) proceedCallback();

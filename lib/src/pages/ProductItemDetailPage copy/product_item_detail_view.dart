@@ -232,7 +232,7 @@ class _ProductItemDetailViewState extends State<ProductItemDetailView> {
         }
         return NotificationListener<OverscrollIndicatorNotification>(
           onNotification: (notifiation) {
-            notifiation.disallowGlow();
+            notifiation.disallowIndicator();
             return true;
           },
           child: Container(
@@ -291,7 +291,7 @@ class _ProductItemDetailViewState extends State<ProductItemDetailView> {
                 Expanded(
                   child: NotificationListener<OverscrollIndicatorNotification>(
                     onNotification: (notification) {
-                      notification.disallowGlow();
+                      notification.disallowIndicator();
                       return true;
                     },
                     child: ListView.separated(

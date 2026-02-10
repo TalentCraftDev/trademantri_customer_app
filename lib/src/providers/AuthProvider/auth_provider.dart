@@ -202,7 +202,7 @@ class AuthProvider extends ChangeNotifier {
         lastName: userData["lastName"],
       );
 
-      getFirebaseAnalytics().setUserId(userData["_id"]);
+      getFirebaseAnalytics().setUserId(id: userData["_id"]);
       getFirebaseAnalytics().setUserProperty(name: "role", value: "customer");
 
       Freshchat.setPushRegistrationToken(KeicyFCMForMobile.token!);

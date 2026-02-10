@@ -337,7 +337,7 @@ class _StoreJobPostingsListViewState extends State<StoreJobPostingsListView> wit
         Expanded(
           child: NotificationListener<OverscrollIndicatorNotification>(
             onNotification: (notification) {
-              notification.disallowGlow();
+              notification.disallowIndicator();
               return true;
             },
             child: SmartRefresher(

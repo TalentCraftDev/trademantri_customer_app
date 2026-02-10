@@ -92,7 +92,7 @@ class _DrawerWidgetState extends State<DrawerWidget> {
                         Expanded(
                           child: Text(
                             menu["title"],
-                            style: Theme.of(context).textTheme.subtitle1,
+                            style: Theme.of(context).textTheme.titleMedium,
                           ),
                         ),
                         menu["tailerWidget"] ?? SizedBox(),
@@ -840,7 +840,7 @@ class _DrawerWidgetState extends State<DrawerWidget> {
                 AuthProvider.of(context).authState.userModel!.id == null
                     ? "Hi, Guest"
                     : AuthProvider.of(context).authState.userModel!.firstName! + " " + AuthProvider.of(context).authState.userModel!.lastName!,
-                style: Theme.of(context).textTheme.caption!.copyWith(
+                style: Theme.of(context).textTheme.labelSmall!.copyWith(
                       fontSize: 20,
                       color: Colors.black,
                     ),
@@ -873,7 +873,7 @@ class _DrawerWidgetState extends State<DrawerWidget> {
                     )
                   : Text(
                       AuthProvider.of(context).authState.userModel!.email ?? "",
-                      style: Theme.of(context).textTheme.caption!.copyWith(
+                      style: Theme.of(context).textTheme.labelSmall!.copyWith(
                             fontSize: 18,
                             color: Colors.black,
                           ),

@@ -91,8 +91,9 @@ class ActivePromoCodesWidget extends StatelessWidget {
                 promoCode: promoCode,
                 isLoading: false,
                 tapHandler: () {
-                  Clipboard.setData(ClipboardData(text: promoCode.code));
-                  Fluttertoast.showToast(msg: "${promoCode.code} is copied to clipboard.");
+                  final code = promoCode.code ?? '';
+                  Clipboard.setData(ClipboardData(text: code));
+                  Fluttertoast.showToast(msg: "$code is copied to clipboard.");
                 },
               );
             },

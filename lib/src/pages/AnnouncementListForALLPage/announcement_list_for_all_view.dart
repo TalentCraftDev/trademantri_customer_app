@@ -429,7 +429,7 @@ class _AnnouncementListForALLViewState extends State<AnnouncementListForALLView>
 
     return NotificationListener<OverscrollIndicatorNotification>(
       onNotification: (notification) {
-        notification.disallowGlow();
+        notification.disallowIndicator();
         return true;
       },
       child: SmartRefresher(

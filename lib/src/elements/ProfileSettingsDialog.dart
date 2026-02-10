@@ -30,7 +30,7 @@ class _ProfileSettingsDialogState extends State<ProfileSettingsDialog> {
   Widget build(BuildContext context) {
     oldMobile = widget.userModel!.mobile;
 
-    return FlatButton(
+    return TextButton(
       onPressed: () {
         showDialog(
             context: context,
@@ -44,7 +44,7 @@ class _ProfileSettingsDialogState extends State<ProfileSettingsDialog> {
                     SizedBox(width: 10),
                     Text(
                       'Profile Settings',
-                      style: Theme.of(context).textTheme.bodyText1,
+                      style: Theme.of(context).textTheme.bodyLarge,
                     )
                   ],
                 ),
@@ -130,7 +130,7 @@ class _ProfileSettingsDialogState extends State<ProfileSettingsDialog> {
                         onPressed: _submit,
                         child: Text(
                           'Save',
-                          style: TextStyle(color: Theme.of(context).accentColor),
+                          style: TextStyle(color: Theme.of(context).colorScheme.secondary),
                         ),
                       ),
                     ],
@@ -143,7 +143,7 @@ class _ProfileSettingsDialogState extends State<ProfileSettingsDialog> {
       },
       child: Text(
         "Edit",
-        style: Theme.of(context).textTheme.bodyText2,
+        style: Theme.of(context).textTheme.bodyMedium,
       ),
     );
   }
@@ -152,14 +152,14 @@ class _ProfileSettingsDialogState extends State<ProfileSettingsDialog> {
     return new InputDecoration(
       hintText: hintText,
       labelText: labelText,
-      hintStyle: Theme.of(context).textTheme.bodyText2!.merge(
+      hintStyle: Theme.of(context).textTheme.bodyMedium?.merge(
             TextStyle(color: Theme.of(context).focusColor),
-          ),
+          ) ?? TextStyle(color: Theme.of(context).focusColor),
       enabledBorder: UnderlineInputBorder(borderSide: BorderSide(color: Theme.of(context).hintColor.withOpacity(0.2))),
       focusedBorder: UnderlineInputBorder(borderSide: BorderSide(color: Theme.of(context).hintColor)),
-      labelStyle: Theme.of(context).textTheme.bodyText2!.merge(
+      labelStyle: Theme.of(context).textTheme.bodyMedium?.merge(
             TextStyle(color: Theme.of(context).hintColor),
-          ),
+          ) ?? TextStyle(color: Theme.of(context).hintColor),
     );
   }
 

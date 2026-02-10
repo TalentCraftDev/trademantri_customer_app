@@ -412,7 +412,7 @@ class _BargainRequestListViewState extends State<BargainRequestListView> with Si
         Expanded(
           child: NotificationListener<OverscrollIndicatorNotification>(
             onNotification: (notification) {
-              notification.disallowGlow();
+              notification.disallowIndicator();
               return true;
             },
             child: SmartRefresher(

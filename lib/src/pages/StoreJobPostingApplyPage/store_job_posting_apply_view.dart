@@ -219,7 +219,7 @@ class _StoreJobPostingApplyViewState extends State<StoreJobPostingApplyView> wit
         ),
         body: NotificationListener<OverscrollIndicatorNotification>(
           onNotification: (notification) {
-            notification.disallowGlow();
+            notification.disallowIndicator();
 
             return false;
           },
@@ -736,7 +736,7 @@ class _StoreJobPostingApplyViewState extends State<StoreJobPostingApplyView> wit
   }
 
   Future _getAvatarImage(ImageSource source) async {
-    final pickedFile = await picker.getImage(source: source, maxWidth: 500, maxHeight: 500);
+    final pickedFile = await picker.pickImage(source: source, maxWidth: 500, maxHeight: 500);
 
     if (pickedFile != null) {
       setState(() {

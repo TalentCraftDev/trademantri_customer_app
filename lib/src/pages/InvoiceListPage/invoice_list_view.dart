@@ -250,7 +250,7 @@ class _InvoiceListViewState extends State<InvoiceListView> with SingleTickerProv
         Expanded(
           child: NotificationListener<OverscrollIndicatorNotification>(
             onNotification: (notification) {
-              notification.disallowGlow();
+              notification.disallowIndicator();
               return true;
             },
             child: SmartRefresher(

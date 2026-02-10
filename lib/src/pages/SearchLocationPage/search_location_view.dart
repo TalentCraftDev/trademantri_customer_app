@@ -255,7 +255,7 @@ class _SearchLocationViewState extends State<SearchLocationView> with WidgetsBin
       body: Consumer<AppDataProvider>(builder: (context, appDataProvider, _) {
         return NotificationListener<OverscrollIndicatorNotification>(
           onNotification: (overScroll) {
-            overScroll.disallowGlow();
+            overScroll.disallowIndicator();
 
             return true;
           },
@@ -596,7 +596,7 @@ class _SearchLocationViewState extends State<SearchLocationView> with WidgetsBin
             ),
           ),
           actions: [
-            RaisedButton(
+            TextButton(
               child: Text(
                 SearchLocationPageString.okButton,
                 style: TextStyle(fontSize: 18, color: Colors.black),
@@ -631,7 +631,7 @@ class _SearchLocationViewState extends State<SearchLocationView> with WidgetsBin
             textAlign: TextAlign.center,
           ),
           actions: [
-            RaisedButton(
+            TextButton(
               child: Text(
                 SearchLocationPageString.okButton,
                 style: TextStyle(fontSize: 18, color: Colors.black),

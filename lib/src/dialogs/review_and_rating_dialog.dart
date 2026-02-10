@@ -22,19 +22,21 @@ class ReviewAndRatingDialog {
     FocusNode _reviewFocusNode = FocusNode();
 
     InputDecoration getInputDecoration({String? hintText, String? labelText}) {
+      final colorScheme = Theme.of(context).colorScheme;
+      final textTheme = Theme.of(context).textTheme;
       return new InputDecoration(
         hintText: hintText,
         labelText: labelText,
-        hintStyle: Theme.of(context).textTheme.bodyText2!.merge(
-              TextStyle(color: Theme.of(context).focusColor),
+        hintStyle: textTheme.bodySmall?.merge(
+              TextStyle(color: colorScheme.onSurfaceVariant),
             ),
-        enabledBorder: OutlineInputBorder(borderSide: BorderSide(color: Theme.of(context).hintColor.withOpacity(0.3))),
-        focusedBorder: OutlineInputBorder(borderSide: BorderSide(color: Theme.of(context).hintColor.withOpacity(0.8))),
-        errorBorder: OutlineInputBorder(borderSide: BorderSide(color: Theme.of(context).errorColor.withOpacity(0.3))),
-        focusedErrorBorder: OutlineInputBorder(borderSide: BorderSide(color: Theme.of(context).errorColor.withOpacity(0.8))),
+        enabledBorder: OutlineInputBorder(borderSide: BorderSide(color: colorScheme.onSurfaceVariant.withOpacity(0.3))),
+        focusedBorder: OutlineInputBorder(borderSide: BorderSide(color: colorScheme.onSurfaceVariant.withOpacity(0.8))),
+        errorBorder: OutlineInputBorder(borderSide: BorderSide(color: colorScheme.error.withOpacity(0.3))),
+        focusedErrorBorder: OutlineInputBorder(borderSide: BorderSide(color: colorScheme.error.withOpacity(0.8))),
         alignLabelWithHint: true,
-        labelStyle: Theme.of(context).textTheme.bodyText2!.merge(
-              TextStyle(color: Theme.of(context).hintColor),
+        labelStyle: textTheme.bodySmall?.merge(
+              TextStyle(color: colorScheme.onSurfaceVariant),
             ),
         contentPadding: EdgeInsets.symmetric(horizontal: widthDp * 10, vertical: heightDp * 10),
       );
@@ -56,7 +58,7 @@ class ReviewAndRatingDialog {
               SizedBox(width: heightDp * 10),
               Text(
                 reviewAndRating.isEmpty ? 'Add Review' : "Edit Review",
-                style: Theme.of(context).textTheme.bodyText1,
+                style: Theme.of(context).textTheme.bodyMedium,
               )
             ],
           ),
@@ -96,7 +98,7 @@ class ReviewAndRatingDialog {
                   TextFormField(
                     controller: _titleController,
                     focusNode: _titleFocusNode,
-                    style: TextStyle(color: Theme.of(context).hintColor),
+                    style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
                     decoration: getInputDecoration(labelText: "Title"),
                     textAlign: TextAlign.left,
                     validator: (input) => input!.isEmpty ? "Please input title" : null,
@@ -109,7 +111,7 @@ class ReviewAndRatingDialog {
                   TextFormField(
                     controller: _reviewController,
                     focusNode: _reviewFocusNode,
-                    style: TextStyle(color: Theme.of(context).hintColor),
+                    style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
                     decoration: getInputDecoration(labelText: "Review"),
                     maxLines: 10,
                     keyboardType: TextInputType.multiline,
@@ -125,8 +127,11 @@ class ReviewAndRatingDialog {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: [
-                      FlatButton(
-                        color: config.Colors().mainColor(1),
+                      TextButton(
+                        style: TextButton.styleFrom(
+                          backgroundColor: config.Colors().mainColor(1),
+                          foregroundColor: Colors.white,
+                        ),
                         onPressed: () {
                           if (!_formKey.currentState!.validate()) return;
 
@@ -143,8 +148,10 @@ class ReviewAndRatingDialog {
                           style: TextStyle(fontSize: fontSp * 14, color: Colors.white),
                         ),
                       ),
-                      FlatButton(
-                        color: Colors.grey.withOpacity(0.4),
+                      TextButton(
+                        style: TextButton.styleFrom(
+                          backgroundColor: Colors.grey.withOpacity(0.4),
+                        ),
                         onPressed: () {
                           Navigator.of(context).pop();
                         },

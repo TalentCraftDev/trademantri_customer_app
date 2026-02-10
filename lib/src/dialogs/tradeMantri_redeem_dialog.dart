@@ -165,7 +165,7 @@ class TradeMantriRedeemDialog {
                             ),
                             textAlign: TextAlign.center,
                             keyboardType: TextInputType.number,
-                            inputFormatters: <TextInputFormatter>[WhitelistingTextInputFormatter.digitsOnly],
+                            inputFormatters: <TextInputFormatter>[FilteringTextInputFormatter.digitsOnly],
                             validator: (input) {
                               if (input!.isEmpty) return "please enter redeem value";
                               var price = double.parse(input) ~/

@@ -252,7 +252,7 @@ class _MyReferralListForStoreViewState extends State<MyReferralListForStoreView>
         Expanded(
           child: NotificationListener<OverscrollIndicatorNotification>(
             onNotification: (notification) {
-              notification.disallowGlow();
+              notification.disallowIndicator();
               return true;
             },
             child: SmartRefresher(

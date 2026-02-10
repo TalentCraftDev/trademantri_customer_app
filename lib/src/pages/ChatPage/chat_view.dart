@@ -437,7 +437,7 @@ class _ChatViewState extends State<ChatView> {
           padding: EdgeInsets.symmetric(horizontal: widthDp * 15),
           child: NotificationListener<OverscrollIndicatorNotification>(
             onNotification: (notification) {
-              notification.disallowGlow();
+              notification.disallowIndicator();
               return true;
             },
             child: SmartRefresher(

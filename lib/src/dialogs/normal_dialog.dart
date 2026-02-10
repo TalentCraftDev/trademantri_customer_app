@@ -24,8 +24,11 @@ class NormalDialog {
           ),
           contentPadding: content == "" ? EdgeInsets.zero : EdgeInsets.fromLTRB(24.0, 20.0, 24.0, 24.0),
           actions: [
-            FlatButton(
-              color: config.Colors().mainColor(1),
+            TextButton(
+              style: TextButton.styleFrom(
+                backgroundColor: config.Colors().mainColor(1),
+                foregroundColor: Colors.white,
+              ),
               onPressed: () {
                 Navigator.of(context).pop();
                 if (callback != null) {

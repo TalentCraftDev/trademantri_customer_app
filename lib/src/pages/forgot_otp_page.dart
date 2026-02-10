@@ -169,7 +169,7 @@ class _ForgotOTPPageState extends State<ForgotOTPPage> {
                   child: Container(
                     width: deviceWidth,
                     height: heightDp1 * 250,
-                    decoration: BoxDecoration(color: Theme.of(context).accentColor),
+                    decoration: BoxDecoration(color: Theme.of(context).colorScheme.secondary),
                   ),
                 ),
                 Positioned(
@@ -182,7 +182,7 @@ class _ForgotOTPPageState extends State<ForgotOTPPage> {
                       SizedBox(height: heightDp1 * 20),
                       Text(
                         S.of(context).forgot_otp_page_title,
-                        style: Theme.of(context).textTheme.headline2!.merge(TextStyle(color: Theme.of(context).primaryColor)),
+                        style: Theme.of(context).textTheme.headlineMedium!.merge(TextStyle(color: Theme.of(context).primaryColor)),
                       ),
                       SizedBox(height: heightDp1 * 20),
                       Container(
@@ -252,11 +252,11 @@ class _ForgotOTPPageState extends State<ForgotOTPPage> {
                                 keyboardType: TextInputType.text,
                                 decoration: InputDecoration(
                                   labelText: "New Password",
-                                  labelStyle: TextStyle(color: Theme.of(context).accentColor),
+                                  labelStyle: TextStyle(color: Theme.of(context).colorScheme.secondary),
                                   contentPadding: EdgeInsets.all(12),
                                   hintText: '••••••••••••',
                                   hintStyle: TextStyle(color: Theme.of(context).focusColor.withOpacity(0.7)),
-                                  prefixIcon: Icon(Icons.lock_outline, color: Theme.of(context).accentColor),
+                                  prefixIcon: Icon(Icons.lock_outline, color: Theme.of(context).colorScheme.secondary),
                                   suffixIcon: GestureDetector(
                                     onTap: () {
                                       setState(() {
@@ -295,11 +295,11 @@ class _ForgotOTPPageState extends State<ForgotOTPPage> {
                                 keyboardType: TextInputType.text,
                                 decoration: InputDecoration(
                                   labelText: "New Password Confirmation",
-                                  labelStyle: TextStyle(color: Theme.of(context).accentColor),
+                                  labelStyle: TextStyle(color: Theme.of(context).colorScheme.secondary),
                                   contentPadding: EdgeInsets.all(12),
                                   hintText: '••••••••••••',
                                   hintStyle: TextStyle(color: Theme.of(context).focusColor.withOpacity(0.7)),
-                                  prefixIcon: Icon(Icons.lock_outline, color: Theme.of(context).accentColor),
+                                  prefixIcon: Icon(Icons.lock_outline, color: Theme.of(context).colorScheme.secondary),
                                   suffixIcon: GestureDetector(
                                     onTap: () {
                                       setState(() {
@@ -329,14 +329,14 @@ class _ForgotOTPPageState extends State<ForgotOTPPage> {
                               ),
                               SizedBox(height: 30),
                               SizedBox(height: 30),
-                              FlatButton(
+                              TextButton(
                                 onPressed: () async {
                                   await _keicyProgressDialog!.show();
                                   _authProvider!.forgotPassword(
                                     identity: widget.identity,
                                   );
                                 },
-                                textColor: Theme.of(context).hintColor,
+                                style: TextButton.styleFrom(foregroundColor: Theme.of(context).hintColor),
                                 child: Text(S.of(context).resend_button),
                               ),
                               BlockButtonWidget(
@@ -344,7 +344,7 @@ class _ForgotOTPPageState extends State<ForgotOTPPage> {
                                   "Submit",
                                   style: TextStyle(color: Theme.of(context).primaryColor),
                                 ),
-                                color: Theme.of(context).accentColor,
+                                color: Theme.of(context).colorScheme.secondary,
                                 onPressed: () {
                                   _onLoginButtonPressed();
                                 },

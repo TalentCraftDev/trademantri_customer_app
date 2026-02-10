@@ -102,7 +102,7 @@ class _StoreJobPostingDetailViewState extends State<StoreJobPostingDetailView> w
         ),
         body: NotificationListener<OverscrollIndicatorNotification>(
           onNotification: (notification) {
-            notification.disallowGlow();
+            notification.disallowIndicator();
 
             return false;
           },

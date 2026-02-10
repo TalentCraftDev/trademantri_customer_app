@@ -93,7 +93,7 @@ class _CouponDetailViewState extends State<CouponDetailView> with SingleTickerPr
         backgroundColor: Colors.white,
         body: NotificationListener<OverscrollIndicatorNotification>(
           onNotification: (notification) {
-            notification.disallowGlow();
+            notification.disallowIndicator();
             return false;
           },
           child: SingleChildScrollView(

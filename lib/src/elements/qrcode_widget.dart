@@ -14,7 +14,7 @@ class QrCodeWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return QrImage(
+    return QrImageView(
       data: code!,
       version: QrVersions.auto,
       size: size,

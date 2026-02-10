@@ -58,8 +58,11 @@ class StoreClosedDialog {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
-                  FlatButton(
-                    color: config.Colors().mainColor(1),
+                  TextButton(
+                    style: TextButton.styleFrom(
+                      backgroundColor: config.Colors().mainColor(1),
+                      foregroundColor: Colors.white,
+                    ),
                     onPressed: () {
                       Navigator.of(context).pop();
                       if (cancelCallback != null) cancelCallback();
@@ -70,8 +73,11 @@ class StoreClosedDialog {
                       textAlign: TextAlign.center,
                     ),
                   ),
-                  FlatButton(
-                    color: config.Colors().mainColor(1),
+                  TextButton(
+                    style: TextButton.styleFrom(
+                      backgroundColor: config.Colors().mainColor(1),
+                      foregroundColor: Colors.white,
+                    ),
                     onPressed: () {
                       Navigator.of(context).pop();
                       if (proceedCallback != null) proceedCallback();

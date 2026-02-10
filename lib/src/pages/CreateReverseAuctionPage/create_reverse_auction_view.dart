@@ -216,7 +216,7 @@ class _CreateReverseAuctionViewState extends State<CreateReverseAuctionView> {
 
         return NotificationListener<OverscrollIndicatorNotification>(
           onNotification: (notification) {
-            notification.disallowGlow();
+            notification.disallowIndicator();
             return true;
           },
           child: SingleChildScrollView(
@@ -585,7 +585,7 @@ class _CreateReverseAuctionViewState extends State<CreateReverseAuctionView> {
                           textAlign: TextAlign.center,
                           border: Border.all(color: Colors.transparent),
                           keyboardType: TextInputType.number,
-                          inputFormatters: <TextInputFormatter>[WhitelistingTextInputFormatter.digitsOnly],
+                          inputFormatters: <TextInputFormatter>[FilteringTextInputFormatter.digitsOnly],
                           onChangeHandler: (input) {
                             if (input.isEmpty) return;
                             if (type == "products") {

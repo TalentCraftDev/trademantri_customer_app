@@ -160,7 +160,7 @@ class _AccountAskPageState extends State<AccountAskPage> {
                   child: Container(
                     width: deviceWidth,
                     height: heightDp1 * 250,
-                    decoration: BoxDecoration(color: Theme.of(context).accentColor),
+                    decoration: BoxDecoration(color: Theme.of(context).colorScheme.secondary),
                   ),
                 ),
                 Positioned(
@@ -173,7 +173,7 @@ class _AccountAskPageState extends State<AccountAskPage> {
                       SizedBox(height: heightDp1 * 20),
                       Text(
                         "Verify account",
-                        style: Theme.of(context).textTheme.headline2!.merge(TextStyle(color: Theme.of(context).primaryColor)),
+                        style: Theme.of(context).textTheme.headlineMedium!.merge(TextStyle(color: Theme.of(context).primaryColor)),
                       ),
                       SizedBox(height: heightDp1 * 20),
                       Container(

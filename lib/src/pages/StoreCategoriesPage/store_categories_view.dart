@@ -102,7 +102,7 @@ class _StoreCategoriesViewState extends State<StoreCategoriesView> {
           },
           child: NotificationListener<OverscrollIndicatorNotification>(
             onNotification: (overScroll) {
-              overScroll.disallowGlow();
+              overScroll.disallowIndicator();
               return true;
             },
             child: SingleChildScrollView(

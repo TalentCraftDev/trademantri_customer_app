@@ -339,7 +339,7 @@ class _CustomProductViewState extends State<CustomProductView> with SingleTicker
   }
 
   Future _getAvatarImage(ImageSource source) async {
-    final pickedFile = await picker.getImage(source: source, maxWidth: 500, maxHeight: 500);
+    final pickedFile = await picker.pickImage(source: source, maxWidth: 500, maxHeight: 500);
 
     if (pickedFile != null) {
       setState(() {

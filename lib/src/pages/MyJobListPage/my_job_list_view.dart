@@ -250,7 +250,7 @@ class _MyJobListViewState extends State<MyJobListView> with SingleTickerProvider
         Expanded(
           child: NotificationListener<OverscrollIndicatorNotification>(
             onNotification: (notification) {
-              notification.disallowGlow();
+              notification.disallowIndicator();
               return true;
             },
             child: SmartRefresher(

@@ -184,13 +184,13 @@ class _AccountWidgetState extends State<AccountWidget> {
                     Text(
                       "${_userModel!.firstName} ${_userModel!.lastName}",
                       textAlign: TextAlign.left,
-                      style: Theme.of(context).textTheme.headline3!.copyWith(fontSize: fontSp * 16),
+                      style: Theme.of(context).textTheme.headlineSmall!.copyWith(fontSize: fontSp * 16),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
                     Text(
                       "${_userModel!.email}",
-                      style: Theme.of(context).textTheme.caption!.copyWith(fontSize: fontSp * 12),
+                      style: Theme.of(context).textTheme.bodySmall!.copyWith(fontSize: fontSp * 12),
                     ),
                     if (!_userModel!.verified!)
                       InkWell(
@@ -201,7 +201,7 @@ class _AccountWidgetState extends State<AccountWidget> {
                         },
                         child: Text(
                           "Verify now",
-                          style: Theme.of(context).textTheme.caption!.copyWith(fontSize: fontSp * 12),
+                          style: Theme.of(context).textTheme.bodySmall!.copyWith(fontSize: fontSp * 12),
                         ),
                       ),
                   ],
@@ -241,8 +241,10 @@ class _AccountWidgetState extends State<AccountWidget> {
       child: Row(
         children: <Widget>[
           Expanded(
-            child: FlatButton(
-              padding: EdgeInsets.symmetric(vertical: widthDp * 15, horizontal: heightDp * 10),
+            child: TextButton(
+              style: TextButton.styleFrom(
+                padding: EdgeInsets.symmetric(vertical: widthDp * 15, horizontal: heightDp * 10),
+              ),
               onPressed: () async {
                 _authProvider!.removeListener(_authProviderListener);
 
@@ -262,7 +264,7 @@ class _AccountWidgetState extends State<AccountWidget> {
                   ),
                   Text(
                     'Favorite',
-                    style: Theme.of(context).textTheme.bodyText2,
+                    style: Theme.of(context).textTheme.bodyMedium,
                   )
                 ],
               ),
@@ -280,15 +282,17 @@ class _AccountWidgetState extends State<AccountWidget> {
           //         ),
           //         Text(
           //           'Following',
-          //           style: Theme.of(context).textTheme.bodyText2,
+          //           style: Theme.of(context).textTheme.bodyMedium,
           //         )
           //       ],
           //     ),
           //   ),
           // ),
           Expanded(
-            child: FlatButton(
-              padding: EdgeInsets.symmetric(vertical: widthDp * 15, horizontal: heightDp * 10),
+            child: TextButton(
+              style: TextButton.styleFrom(
+                padding: EdgeInsets.symmetric(vertical: widthDp * 15, horizontal: heightDp * 10),
+              ),
               onPressed: () async {
                 _authProvider!.removeListener(_authProviderListener);
 
@@ -306,7 +310,7 @@ class _AccountWidgetState extends State<AccountWidget> {
                   ),
                   Text(
                     'Messages',
-                    style: Theme.of(context).textTheme.bodyText2,
+                    style: Theme.of(context).textTheme.bodyMedium,
                   )
                 ],
               ),
@@ -332,13 +336,13 @@ class _AccountWidgetState extends State<AccountWidget> {
             leading: Icon(Icons.fastfood),
             title: Text(
               'My Orders',
-              style: Theme.of(context).textTheme.bodyText1,
+              style: Theme.of(context).textTheme.bodyLarge,
             ),
             trailing: ButtonTheme(
               padding: EdgeInsets.all(0),
               minWidth: 50.0,
               height: 25.0,
-              child: FlatButton(
+              child: TextButton(
                 onPressed: () async {
                   _authProvider!.removeListener(_authProviderListener);
 
@@ -348,7 +352,7 @@ class _AccountWidgetState extends State<AccountWidget> {
                 },
                 child: Text(
                   "View all",
-                  style: Theme.of(context).textTheme.bodyText2,
+                  style: Theme.of(context).textTheme.bodyMedium,
                 ),
               ),
             ),
@@ -357,13 +361,13 @@ class _AccountWidgetState extends State<AccountWidget> {
             leading: Icon(Icons.delivery_dining_outlined),
             title: Text(
               'Delivery Address',
-              style: Theme.of(context).textTheme.bodyText1,
+              style: Theme.of(context).textTheme.bodyLarge,
             ),
             trailing: ButtonTheme(
               padding: EdgeInsets.all(0),
               minWidth: 50.0,
               height: 25.0,
-              child: FlatButton(
+              child: TextButton(
                 onPressed: () async {
                   _authProvider!.removeListener(_authProviderListener);
 
@@ -377,7 +381,7 @@ class _AccountWidgetState extends State<AccountWidget> {
                 },
                 child: Text(
                   "View all",
-                  style: Theme.of(context).textTheme.bodyText2,
+                  style: Theme.of(context).textTheme.bodyMedium,
                 ),
               ),
             ),
@@ -402,7 +406,7 @@ class _AccountWidgetState extends State<AccountWidget> {
             leading: Icon(Icons.person),
             title: Text(
               'Profile Settings',
-              style: Theme.of(context).textTheme.bodyText1,
+              style: Theme.of(context).textTheme.bodyLarge,
             ),
             trailing: ButtonTheme(
               padding: EdgeInsets.all(0),
@@ -421,7 +425,7 @@ class _AccountWidgetState extends State<AccountWidget> {
             dense: true,
             title: Text(
               'First Name',
-              style: Theme.of(context).textTheme.bodyText2,
+              style: Theme.of(context).textTheme.bodyMedium,
             ),
             trailing: Text(
               _userModel!.firstName!,
@@ -433,7 +437,7 @@ class _AccountWidgetState extends State<AccountWidget> {
             dense: true,
             title: Text(
               'Last Name',
-              style: Theme.of(context).textTheme.bodyText2,
+              style: Theme.of(context).textTheme.bodyMedium,
             ),
             trailing: Text(
               _userModel!.lastName!,
@@ -445,7 +449,7 @@ class _AccountWidgetState extends State<AccountWidget> {
           //   dense: true,
           //   title: Text(
           //     'Email',
-          //     style: Theme.of(context).textTheme.bodyText2,
+          //     style: Theme.of(context).textTheme.bodyMedium,
           //   ),
           //   trailing: Column(
           //     children: [
@@ -475,7 +479,7 @@ class _AccountWidgetState extends State<AccountWidget> {
             dense: true,
             title: Text(
               'PhoneNumber',
-              style: Theme.of(context).textTheme.bodyText2,
+              style: Theme.of(context).textTheme.bodyMedium,
             ),
             trailing: Column(
               children: [
@@ -514,7 +518,7 @@ class _AccountWidgetState extends State<AccountWidget> {
             dense: true,
             title: Text(
               'Date of birth',
-              style: Theme.of(context).textTheme.bodyText2,
+              style: Theme.of(context).textTheme.bodyMedium,
             ),
             trailing: Text(
               _userModel!.dob ?? "NA",
@@ -565,7 +569,7 @@ class _AccountWidgetState extends State<AccountWidget> {
             leading: Icon(Icons.settings),
             title: Text(
               'Account Settings',
-              style: Theme.of(context).textTheme.bodyText1,
+              style: Theme.of(context).textTheme.bodyLarge,
             ),
           ),
           ListTile(
@@ -573,7 +577,7 @@ class _AccountWidgetState extends State<AccountWidget> {
             dense: true,
             title: Text(
               'Notification',
-              style: Theme.of(context).textTheme.bodyText2,
+              style: Theme.of(context).textTheme.bodyMedium,
             ),
             trailing: Switch(
               value: _userModel!.isNotifiable!,
@@ -592,11 +596,11 @@ class _AccountWidgetState extends State<AccountWidget> {
             dense: true,
             title: Text(
               'Change Password',
-              style: Theme.of(context).textTheme.bodyText2,
+              style: Theme.of(context).textTheme.bodyMedium,
             ),
             trailing: Text(
               'Change',
-              style: Theme.of(context).textTheme.bodyText2,
+              style: Theme.of(context).textTheme.bodyMedium,
             ),
           ),
           ListTile(
@@ -613,7 +617,7 @@ class _AccountWidgetState extends State<AccountWidget> {
               children: <Widget>[
                 Icon(Icons.star_outline_rounded, size: heightDp * 22, color: Theme.of(context).focusColor),
                 SizedBox(width: 10),
-                Text('Rate App', style: Theme.of(context).textTheme.bodyText2),
+                Text('Rate App', style: Theme.of(context).textTheme.bodyMedium),
               ],
             ),
             trailing: IconButton(
@@ -642,7 +646,7 @@ class _AccountWidgetState extends State<AccountWidget> {
               children: <Widget>[
                 Icon(Icons.info, size: heightDp * 22, color: Theme.of(context).focusColor),
                 SizedBox(width: 10),
-                Text('Help & Support', style: Theme.of(context).textTheme.bodyText2),
+                Text('Help & Support', style: Theme.of(context).textTheme.bodyMedium),
               ],
             ),
             trailing: IconButton(
@@ -736,7 +740,7 @@ class _AccountWidgetState extends State<AccountWidget> {
   }
 
   Future _getAvatarImage(ImageSource source) async {
-    final pickedFile = await picker.getImage(source: source, maxWidth: 500, maxHeight: 500);
+    final pickedFile = await picker.pickImage(source: source, maxWidth: 500, maxHeight: 500);
 
     if (pickedFile != null) {
       setState(() {
@@ -882,7 +886,7 @@ class _AccountWidgetState extends State<AccountWidget> {
         centerTitle: true,
         title: Text(
           'Profile',
-          style: Theme.of(context).textTheme.headline6!.merge(TextStyle(letterSpacing: 1.3)),
+          style: Theme.of(context).textTheme.titleLarge!.merge(TextStyle(letterSpacing: 1.3)),
         ),
       ),
       body: Consumer<AuthProvider>(builder: (context, authProvider, _) {

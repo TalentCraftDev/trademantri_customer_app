@@ -445,7 +445,7 @@ class _ProductListViewState extends State<ProductListView> with SingleTickerProv
 
     return NotificationListener<OverscrollIndicatorNotification>(
       onNotification: (notification) {
-        notification.disallowGlow();
+        notification.disallowIndicator();
         return true;
       },
       child: SmartRefresher(

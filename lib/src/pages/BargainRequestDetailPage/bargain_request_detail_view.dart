@@ -132,7 +132,7 @@ class _BargainRequestDetailViewState extends State<BargainRequestDetailView> {
 
     return NotificationListener<OverscrollIndicatorNotification>(
       onNotification: (notification) {
-        notification.disallowGlow();
+        notification.disallowIndicator();
         return true;
       },
       child: SingleChildScrollView(

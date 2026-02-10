@@ -283,7 +283,7 @@ class _ScratchCardListViewState extends State<ScratchCardListView> with SingleTi
       padding: EdgeInsets.symmetric(horizontal: widthDp * 10),
       child: NotificationListener<OverscrollIndicatorNotification>(
         onNotification: (notification) {
-          notification.disallowGlow();
+          notification.disallowIndicator();
           return true;
         },
         child: SmartRefresher(

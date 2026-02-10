@@ -9,7 +9,7 @@ class FirebaseAnalyticsProvider {
   }
 
   FirebaseAnalyticsProvider._internal() {
-    _analytics = FirebaseAnalytics();
+    _analytics = FirebaseAnalytics.instance;
   }
 
   FirebaseAnalytics get analytics => _analytics!;

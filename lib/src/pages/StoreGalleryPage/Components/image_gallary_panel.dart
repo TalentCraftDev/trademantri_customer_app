@@ -88,7 +88,7 @@ class _ImageGallaryPanelState extends State<ImageGallaryPanel> with SingleTicker
         Expanded(
           child: NotificationListener<OverscrollIndicatorNotification>(
             onNotification: (notification) {
-              notification.disallowGlow();
+              notification.disallowIndicator();
               return true;
             },
             child: SingleChildScrollView(

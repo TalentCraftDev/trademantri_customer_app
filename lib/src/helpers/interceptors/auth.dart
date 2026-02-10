@@ -26,23 +26,30 @@ class AuthInterceptor implements InterceptorContract {
   ];
 
   @override
-  Future<RequestData> interceptRequest({RequestData? data}) async {
-    String currentRoute = data!.url.replaceAll(Environment.apiBaseUrl!, "");
+  bool shouldInterceptRequest() => true;
+
+  @override
+  bool shouldInterceptResponse() => true;
+
+  @override
+  Future<BaseRequest> interceptRequest({required BaseRequest request}) async {
+    String currentRoute = request.url.toString().replaceAll(Environment.apiBaseUrl!, "");
     if (!blacklist.contains(currentRoute)) {
       String authToken = await getAuthToken();
       if (authToken != "") {
-        data.headers["Authorization"] = "Bearer " + authToken;
+        request.headers["Authorization"] = "Bearer " + authToken;
       }
     }
 
-    return data;
+    return request;
   }
 
   @override
-  Future<ResponseData> interceptResponse({ResponseData? data}) async {
-    if (data!.statusCode == 401 || data.statusCode == 408) {
-      var responseData = json.decode(data.body!);
-      if (responseData['message'] == "jwt expired" || responseData['message'] == "Invalid jwtToken") {
+  Future<BaseResponse> interceptResponse({required BaseResponse response}) async {
+    if (response.statusCode == 401 || response.statusCode == 408) {
+      if (response is Response && response.body.isNotEmpty) {
+        var responseData = json.decode(response.body);
+        if (responseData['message'] == "jwt expired" || responseData['message'] == "Invalid jwtToken") {
         BridgeProvider().update(
           BridgeState(
             event: "log_out",
@@ -51,8 +58,9 @@ class AuthInterceptor implements InterceptorContract {
             },
           ),
         );
+        }
       }
     }
-    return data;
+    return response;
   }
 }

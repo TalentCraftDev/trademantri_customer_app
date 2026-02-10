@@ -253,7 +253,7 @@ class _MyReferralListViewState extends State<MyReferralListView> with SingleTick
         Expanded(
           child: NotificationListener<OverscrollIndicatorNotification>(
             onNotification: (notification) {
-              notification.disallowGlow();
+              notification.disallowIndicator();
               return true;
             },
             child: SmartRefresher(

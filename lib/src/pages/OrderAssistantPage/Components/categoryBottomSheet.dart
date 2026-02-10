@@ -86,7 +86,7 @@ class _CategoryBottomSheetState extends State<CategoryBottomSheet> {
                       Expanded(
                         child: NotificationListener<OverscrollIndicatorNotification>(
                           onNotification: (notification) {
-                            notification.disallowGlow();
+                            notification.disallowIndicator();
                             return true;
                           },
                           child: SingleChildScrollView(
@@ -147,7 +147,7 @@ class _CategoryBottomSheetState extends State<CategoryBottomSheet> {
                         onPressed: () {
                           Navigator.of(context).pop();
                         },
-                        style: TextButton.styleFrom(primary: Colors.white),
+                        style: TextButton.styleFrom(foregroundColor: Colors.white),
                         child: Text(
                           "Cancel",
                           style: TextStyle(fontSize: fontSp * 16, color: Colors.black),

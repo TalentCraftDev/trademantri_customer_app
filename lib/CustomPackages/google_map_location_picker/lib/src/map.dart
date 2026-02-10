@@ -353,17 +353,19 @@ class MapPickerState extends State<MapPicker> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  FlatButton(
+                  TextButton(
                     onPressed: () {
                       Navigator.of(context).pop();
                       if (callback != null) {
                         callback();
                       }
                     },
-                    color: Color(0xFFf46f2c),
+                    style: TextButton.styleFrom(
+                      backgroundColor: Color(0xFFf46f2c),
+                      foregroundColor: Colors.white,
+                    ),
                     child: Text(
                       "OK",
-                      style: TextStyle(color: Colors.white),
                       textAlign: TextAlign.center,
                     ),
                   ),
@@ -530,15 +532,15 @@ class MapPickerState extends State<MapPicker> {
                   : 'Allow access to the location services.',
             ),
             actions: <Widget>[
-              FlatButton(
-                child: Text(
-                  S.of(context).ok != "" ? S.of(context).ok : 'Ok',
-                ),
+              TextButton(
                 onPressed: () {
                   Navigator.of(context, rootNavigator: true).pop();
                   _initCurrentLocation();
                   dialogOpen = null;
                 },
+                child: Text(
+                  S.of(context).ok != "" ? S.of(context).ok : 'Ok',
+                ),
               ),
             ],
           ),
@@ -571,15 +573,15 @@ class MapPickerState extends State<MapPicker> {
                   : 'Allow access to the location services for this App using the device settings.',
             ),
             actions: <Widget>[
-              FlatButton(
-                child: Text(
-                  S.of(context).ok != "" ? S.of(context).ok : 'Ok',
-                ),
+              TextButton(
                 onPressed: () {
                   Navigator.of(context, rootNavigator: true).pop();
                   Geolocator.openAppSettings();
                   dialogOpen = null;
                 },
+                child: Text(
+                  S.of(context).ok != "" ? S.of(context).ok : 'Ok',
+                ),
               ),
             ],
           ),
@@ -607,14 +609,14 @@ class MapPickerState extends State<MapPicker> {
                     : 'Please make sure you enable GPS and try again',
               ),
               actions: <Widget>[
-                FlatButton(
-                  child: Text('Ok'),
+                TextButton(
                   onPressed: () {
                     final AndroidIntent intent = AndroidIntent(action: 'android.settings.LOCATION_SOURCE_SETTINGS');
 
                     intent.launch();
                     Navigator.of(context, rootNavigator: true).pop();
                   },
+                  child: Text('Ok'),
                 ),
               ],
             );

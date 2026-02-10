@@ -422,7 +422,7 @@ class _ReverseAuctionListViewState extends State<ReverseAuctionListView> with Si
         Expanded(
           child: NotificationListener<OverscrollIndicatorNotification>(
             onNotification: (notification) {
-              notification.disallowGlow();
+              notification.disallowIndicator();
               return true;
             },
             child: SmartRefresher(

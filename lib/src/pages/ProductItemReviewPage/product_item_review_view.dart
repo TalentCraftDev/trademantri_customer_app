@@ -178,7 +178,7 @@ class _ProductItemReviewViewState extends State<ProductItemReviewView> {
               Expanded(
                 child: NotificationListener<OverscrollIndicatorNotification>(
                   onNotification: (overScroll) {
-                    overScroll.disallowGlow();
+                    overScroll.disallowIndicator();
                     return true;
                   },
                   child: SmartRefresher(

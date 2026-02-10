@@ -24,7 +24,7 @@ class RewardPointDialog {
               SizedBox(width: heightDp * 10),
               Text(
                 'RewardPoint',
-                style: Theme.of(context).textTheme.bodyText1,
+                style: Theme.of(context).textTheme.bodyMedium,
               )
             ],
           ),
@@ -162,8 +162,10 @@ class RewardPointDialog {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      FlatButton(
-                        color: Colors.grey.withOpacity(0.4),
+                      TextButton(
+                        style: TextButton.styleFrom(
+                          backgroundColor: Colors.grey.withOpacity(0.4),
+                        ),
                         onPressed: () {
                           Navigator.of(context).pop();
                         },

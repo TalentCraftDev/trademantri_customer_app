@@ -240,7 +240,7 @@ class _LoginOTPPageState extends State<LoginOTPPage> {
                   child: Container(
                     width: deviceWidth,
                     height: heightDp1 * 250,
-                    decoration: BoxDecoration(color: Theme.of(context).accentColor),
+                    decoration: BoxDecoration(color: Theme.of(context).colorScheme.secondary),
                   ),
                 ),
                 Positioned(
@@ -254,7 +254,7 @@ class _LoginOTPPageState extends State<LoginOTPPage> {
                       if (widget.identity != null)
                         Text(
                           "Enter OTP",
-                          style: Theme.of(context).textTheme.headline2!.merge(TextStyle(color: Theme.of(context).primaryColor)),
+                          style: Theme.of(context).textTheme.headlineMedium!.merge(TextStyle(color: Theme.of(context).primaryColor)),
                         ),
                       SizedBox(height: heightDp1 * 20),
                       Container(
@@ -319,11 +319,11 @@ class _LoginOTPPageState extends State<LoginOTPPage> {
                                 validator: (value) => value!.length != 6 ? "Please enter 6 digits" : null,
                               ),
                               SizedBox(height: 30),
-                              FlatButton(
+                              TextButton(
                                 onPressed: () {
                                   _onResendPressed();
                                 },
-                                textColor: Theme.of(context).hintColor,
+                                style: TextButton.styleFrom(foregroundColor: Theme.of(context).hintColor),
                                 child: Text(S.of(context).resend_button),
                               ),
                               BlockButtonWidget(
@@ -331,7 +331,7 @@ class _LoginOTPPageState extends State<LoginOTPPage> {
                                   "Verify",
                                   style: TextStyle(color: Theme.of(context).primaryColor),
                                 ),
-                                color: Theme.of(context).accentColor,
+                                color: Theme.of(context).colorScheme.secondary,
                                 onPressed: () {
                                   _onVerifyPressed();
                                 },

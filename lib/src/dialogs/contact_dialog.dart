@@ -29,18 +29,20 @@ class ContactDialog {
     _contactModel.email = _emailController.text.trim();
 
     InputDecoration getInputDecoration({String? hintText, String? labelText}) {
+      final colorScheme = Theme.of(context).colorScheme;
+      final textTheme = Theme.of(context).textTheme;
       return new InputDecoration(
         hintText: hintText,
         labelText: labelText,
-        hintStyle: Theme.of(context).textTheme.bodyText2!.merge(
-              TextStyle(color: Theme.of(context).focusColor),
+        hintStyle: textTheme.bodySmall?.merge(
+              TextStyle(color: colorScheme.onSurfaceVariant),
             ),
-        enabledBorder: OutlineInputBorder(borderSide: BorderSide(color: Theme.of(context).hintColor.withOpacity(0.3))),
-        focusedBorder: OutlineInputBorder(borderSide: BorderSide(color: Theme.of(context).hintColor.withOpacity(0.8))),
-        errorBorder: OutlineInputBorder(borderSide: BorderSide(color: Theme.of(context).errorColor.withOpacity(0.3))),
-        focusedErrorBorder: OutlineInputBorder(borderSide: BorderSide(color: Theme.of(context).errorColor.withOpacity(0.8))),
-        labelStyle: Theme.of(context).textTheme.bodyText2!.merge(
-              TextStyle(color: Theme.of(context).hintColor),
+        enabledBorder: OutlineInputBorder(borderSide: BorderSide(color: colorScheme.onSurfaceVariant.withOpacity(0.3))),
+        focusedBorder: OutlineInputBorder(borderSide: BorderSide(color: colorScheme.onSurfaceVariant.withOpacity(0.8))),
+        errorBorder: OutlineInputBorder(borderSide: BorderSide(color: colorScheme.error.withOpacity(0.3))),
+        focusedErrorBorder: OutlineInputBorder(borderSide: BorderSide(color: colorScheme.error.withOpacity(0.8))),
+        labelStyle: textTheme.bodySmall?.merge(
+              TextStyle(color: colorScheme.onSurfaceVariant),
             ),
         alignLabelWithHint: true,
         contentPadding: EdgeInsets.symmetric(horizontal: widthDp * 10, vertical: heightDp * 10),
@@ -70,7 +72,7 @@ class ContactDialog {
               SizedBox(width: heightDp * 10),
               Text(
                 'Contact Us',
-                style: Theme.of(context).textTheme.bodyText1,
+                style: Theme.of(context).textTheme.bodyMedium,
               )
             ],
           ),
@@ -82,7 +84,7 @@ class ContactDialog {
                   new TextFormField(
                     controller: _nameController,
                     focusNode: _nameFocusNode,
-                    style: TextStyle(color: Theme.of(context).hintColor),
+                    style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
                     keyboardType: TextInputType.text,
                     decoration: getInputDecoration(labelText: 'Name'),
                     validator: (input) => input!.isEmpty ? S.of(context).should_be_a_name : null,
@@ -97,7 +99,7 @@ class ContactDialog {
                   new TextFormField(
                     controller: _phoneController,
                     focusNode: _phoneFocusNode,
-                    style: TextStyle(color: Theme.of(context).hintColor),
+                    style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
                     keyboardType: TextInputType.phone,
                     decoration: getInputDecoration(hintText: '', labelText: 'Phone Number'),
                     validator: (input) => (input!.length != 10 || !isNumbers(input)) ? S.of(context).not_a_valid_phone : null,
@@ -112,7 +114,7 @@ class ContactDialog {
                   new TextFormField(
                     controller: _emailController,
                     focusNode: _emailFocusNode,
-                    style: TextStyle(color: Theme.of(context).hintColor),
+                    style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
                     keyboardType: TextInputType.emailAddress,
                     decoration: getInputDecoration(hintText: '', labelText: 'email'),
                     validator: (input) => !KeicyValidators.isValidEmail(input!) ? S.of(context).should_be_a_valid_email : null,
@@ -127,7 +129,7 @@ class ContactDialog {
                   new TextFormField(
                     controller: _reasonController,
                     focusNode: _reasonFocusNode,
-                    style: TextStyle(color: Theme.of(context).hintColor),
+                    style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
                     decoration: getInputDecoration(hintText: '', labelText: 'Reason'),
                     validator: (input) => input!.length < 8 ? S.of(context).should_be_contact_reason : null,
                     maxLines: 10,
@@ -156,7 +158,7 @@ class ContactDialog {
                   onPressed: _submit,
                   child: Text(
                     'Save',
-                    style: TextStyle(color: Theme.of(context).accentColor),
+                    style: TextStyle(color: Theme.of(context).colorScheme.secondary),
                   ),
                 ),
               ],

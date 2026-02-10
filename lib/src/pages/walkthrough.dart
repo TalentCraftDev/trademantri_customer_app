@@ -288,7 +288,7 @@ class _WalkthroughState extends State<Walkthrough> {
           padding: const EdgeInsets.only(left: 20),
           child: Text(
             'Skip',
-            style: TextStyle(color: Theme.of(context).accentColor),
+            style: TextStyle(color: Theme.of(context).colorScheme.secondary),
           ),
         ),
       ),
@@ -323,12 +323,12 @@ class _WalkthroughState extends State<Walkthrough> {
             children: <Widget>[
               Text(
                 'Sign up',
-                style: TextStyle(color: Theme.of(context).accentColor),
+                style: TextStyle(color: Theme.of(context).colorScheme.secondary),
               ),
               SizedBox(width: 5),
               Icon(
                 Icons.account_circle,
-                color: Theme.of(context).accentColor,
+                color: Theme.of(context).colorScheme.secondary,
               ),
             ],
           ),
@@ -363,12 +363,12 @@ class _WalkthroughState extends State<Walkthrough> {
             children: <Widget>[
               Text(
                 'Log In',
-                style: TextStyle(color: Theme.of(context).accentColor),
+                style: TextStyle(color: Theme.of(context).colorScheme.secondary),
               ),
               SizedBox(width: 5),
               Icon(
                 Icons.account_circle,
-                color: Theme.of(context).accentColor,
+                color: Theme.of(context).colorScheme.secondary,
               ),
             ],
           ),
@@ -393,8 +393,8 @@ class WalkthroughWidget extends StatelessWidget {
         pagination: SwiperPagination(
           margin: EdgeInsets.only(bottom: heightDp1 * 30),
           builder: DotSwiperPaginationBuilder(
-            activeColor: Theme.of(context).accentColor,
-            color: Theme.of(context).accentColor.withOpacity(0.2),
+            activeColor: Theme.of(context).colorScheme.secondary,
+            color: Theme.of(context).colorScheme.secondary.withOpacity(0.2),
           ),
         ),
         loop: false,

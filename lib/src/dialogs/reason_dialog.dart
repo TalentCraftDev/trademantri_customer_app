@@ -67,20 +67,23 @@ class ReasonDialog {
                     return Row(
                       mainAxisAlignment: MainAxisAlignment.spaceAround,
                       children: [
-                        FlatButton(
+                        TextButton(
+                          style: TextButton.styleFrom(
+                            backgroundColor: _controller.text.isEmpty ? Colors.grey.withOpacity(0.6) : config.Colors().mainColor(1),
+                            foregroundColor: _controller.text.isEmpty ? Colors.black : Colors.white,
+                          ),
                           onPressed: () {
                             if (_controller.text.isEmpty) return;
                             Navigator.of(context).pop();
                             if (callback != null) callback(_controller.text);
                           },
-                          color: _controller.text.isEmpty ? Colors.grey.withOpacity(0.6) : config.Colors().mainColor(1),
                           child: Text(
                             "OK",
                             style: TextStyle(fontSize: fontSp * 14, color: _controller.text.isEmpty ? Colors.black : Colors.white),
                             textAlign: TextAlign.center,
                           ),
                         ),
-                        FlatButton(
+                        TextButton(
                           onPressed: () {
                             Navigator.of(context).pop();
                           },

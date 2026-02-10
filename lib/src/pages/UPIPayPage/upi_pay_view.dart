@@ -376,7 +376,7 @@ class _UPIPayViewState extends State<UPIPayView> {
                         child: Text("Loading. . . "),
                       ),
                     if (intent != null) ...[
-                      QrImage(
+                      QrImageView(
                         data: intent!,
                         version: QrVersions.auto,
                         size: 250,

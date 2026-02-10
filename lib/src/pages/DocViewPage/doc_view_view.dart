@@ -8,7 +8,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:trapp/config/app_config.dart' as config;
 import 'package:trapp/src/elements/keicy_raised_button.dart';
-// import 'package:native_pdf_view/native_pdf_view.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class DocViewView extends StatefulWidget {
   final String? doc;
@@ -32,13 +32,6 @@ class _DocViewViewState extends State<DocViewView> {
   double fontSp = 0;
   ///////////////////////////////
 
-  PdfController? _pdfController;
-  int pages = 0;
-  int currentPage = 0;
-  bool isReady = false;
-  String errorMessage = '';
-  String? path;
-
   @override
   void initState() {
     super.initState();
@@ -53,22 +46,6 @@ class _DocViewViewState extends State<DocViewView> {
     heightDp = ScreenUtil().setWidth(1);
     fontSp = ScreenUtil().setSp(1) / ScreenUtil().textScaleFactor;
     ///////////////////////////////
-
-    WidgetsBinding.instance!.addPostFrameCallback((timeStamp) async {
-      _readPDF();
-    });
-  }
-
-  void _readPDF() async {
-    File? file = await createFileOfPdfUrl();
-    if (file != null) {
-      path = file.path;
-      _pdfController = PdfController(document: PdfDocument.openFile(path!));
-    } else {
-      path = "";
-    }
-
-    setState(() {});
   }
 
   @override
@@ -94,86 +71,25 @@ class _DocViewViewState extends State<DocViewView> {
         ),
         elevation: 0,
       ),
-      body: path == null
-          ? Center(child: CupertinoActivityIndicator())
-          : path == ""
-              ? Container(
-                  width: deviceWidth,
-                  padding: EdgeInsets.symmetric(horizontal: widthDp * 20),
-                  alignment: Alignment.center,
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        "${widget.doc}\nDownload Failed",
-                        style: TextStyle(fontSize: fontSp * 20),
-                      ),
-                      SizedBox(height: heightDp * 20),
-                      KeicyRaisedButton(
-                        width: widthDp * 120,
-                        height: heightDp * 35,
-                        color: config.Colors().mainColor(1),
-                        borderRadius: heightDp * 6,
-                        child: Text(
-                          "Try again",
-                          style: TextStyle(fontSize: fontSp * 14, color: Colors.white),
-                        ),
-                        onPressed: () {
-                          path = null;
-                          _readPDF();
-                        },
-                      )
-                    ],
-                  ),
-                )
-              : Stack(
-                  children: [
-                    PdfView(
-                      documentLoader: Center(child: CircularProgressIndicator()),
-                      pageLoader: Center(child: CircularProgressIndicator()),
-                      controller: _pdfController!,
-                      onDocumentLoaded: (document) {
-                        setState(() {});
-                      },
-                      onPageChanged: (page) {
-                        setState(() {});
-                      },
-                      onDocumentError: (err) {
-                        errorMessage = err.toString();
-                        setState(() {});
-                      },
-                      scrollDirection: Axis.vertical,
-                    ),
-                    errorMessage.isEmpty
-                        ? Container()
-                        : Container(
-                            width: deviceWidth,
-                            padding: EdgeInsets.symmetric(horizontal: widthDp * 20),
-                            alignment: Alignment.center,
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Text("Something was wrong", style: TextStyle(fontSize: fontSp * 20)),
-                                SizedBox(height: heightDp * 20),
-                                KeicyRaisedButton(
-                                  width: widthDp * 120,
-                                  height: heightDp * 35,
-                                  color: config.Colors().mainColor(1),
-                                  borderRadius: heightDp * 6,
-                                  child: Text(
-                                    "Try again",
-                                    style: TextStyle(fontSize: fontSp * 14, color: Colors.white),
-                                  ),
-                                  onPressed: () {
-                                    path = null;
-                                    _readPDF();
-                                  },
-                                )
-                              ],
-                            ),
-                          )
-                  ],
-                ),
+      body: Center(
+        child: KeicyRaisedButton(
+          width: widthDp * 160,
+          height: heightDp * 40,
+          color: config.Colors().mainColor(1),
+          borderRadius: heightDp * 6,
+          child: Text(
+            "Open Document",
+            style: TextStyle(fontSize: fontSp * 14, color: Colors.white),
+          ),
+          onPressed: () async {
+            final docUrl = widget.doc;
+            if (docUrl == null || docUrl.isEmpty) return;
+            final uri = Uri.tryParse(docUrl);
+            if (uri == null) return;
+            await launchUrl(uri, mode: LaunchMode.externalApplication);
+          },
+        ),
+      ),
     );
   }
 

@@ -290,7 +290,7 @@ class _RewardPointsViewState extends State<RewardPointsView> {
 
     return NotificationListener<OverscrollIndicatorNotification>(
       onNotification: (notification) {
-        notification.disallowGlow();
+        notification.disallowIndicator();
         return true;
       },
       child: SmartRefresher(

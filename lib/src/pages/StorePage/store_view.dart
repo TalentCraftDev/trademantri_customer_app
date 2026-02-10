@@ -198,7 +198,7 @@ class _StoreViewState extends State<StoreView> {
               Expanded(
                 child: NotificationListener<OverscrollIndicatorNotification>(
                   onNotification: (overScroll) {
-                    overScroll.disallowGlow();
+                    overScroll.disallowIndicator();
                     return true;
                   },
                   child: SingleChildScrollView(

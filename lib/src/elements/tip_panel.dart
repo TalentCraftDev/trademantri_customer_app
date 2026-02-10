@@ -1,6 +1,6 @@
 import 'package:currency_text_input_formatter/currency_text_input_formatter.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
+import 'package:intl/intl.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:trapp/config/config.dart';
 import 'package:trapp/config/app_config.dart' as config;
@@ -13,8 +13,8 @@ class TipPanel extends StatefulWidget {
   final Function()? refreshCallback;
 
   TipPanel({
-    @required this.orderModel,
-    @required this.refreshCallback,
+    required this.orderModel,
+    required this.refreshCallback,
   });
 
   @override
@@ -216,8 +216,7 @@ class _TipPanelState extends State<TipPanel> {
                                     },
                                     inputFormatters: [
                                       CurrencyTextInputFormatter(
-                                        decimalDigits: 0,
-                                        symbol: '₹ ',
+                                        NumberFormat.currency(symbol: '₹ ', decimalDigits: 0),
                                       )
                                     ],
                                     keyboardType: TextInputType.number,

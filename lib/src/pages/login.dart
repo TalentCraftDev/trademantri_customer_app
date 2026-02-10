@@ -211,7 +211,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                 child: Container(
                   width: deviceWidth,
                   height: heightDp * 250,
-                  decoration: BoxDecoration(color: Theme.of(context).accentColor),
+                  decoration: BoxDecoration(color: Theme.of(context).colorScheme.secondary),
                 ),
               ),
               Positioned(
@@ -224,7 +224,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                     SizedBox(height: heightDp * 20),
                     Text(
                       'Let\'s Start with Login!',
-                      style: Theme.of(context).textTheme.headline2!.merge(TextStyle(color: Theme.of(context).primaryColor)),
+                      style: Theme.of(context).textTheme.headlineMedium!.merge(TextStyle(color: Theme.of(context).primaryColor)),
                     ),
                     SizedBox(height: heightDp * 20),
                     Container(
@@ -250,13 +250,13 @@ class _LoginWidgetState extends State<LoginWidget> {
                                       ? S.of(context).should_be_a_valid_email_phone
                                       : null,
                               keyboardType: TextInputType.emailAddress,
-                              decoration: InputDecoration(
-                                labelText: "Email / Mobile",
-                                labelStyle: TextStyle(color: Theme.of(context).accentColor),
+                                decoration: InputDecoration(
+                                  labelText: "Email / Mobile",
+                                  labelStyle: TextStyle(color: Theme.of(context).colorScheme.secondary),
                                 contentPadding: EdgeInsets.all(12),
                                 hintText: '',
                                 hintStyle: TextStyle(color: Theme.of(context).focusColor.withOpacity(0.7)),
-                                prefixIcon: Icon(Icons.person_outline, color: Theme.of(context).accentColor),
+                                prefixIcon: Icon(Icons.person_outline, color: Theme.of(context).colorScheme.secondary),
                                 border: OutlineInputBorder(borderSide: BorderSide(color: Theme.of(context).focusColor.withOpacity(0.2))),
                                 focusedBorder: OutlineInputBorder(borderSide: BorderSide(color: Theme.of(context).focusColor.withOpacity(0.5))),
                                 enabledBorder: OutlineInputBorder(borderSide: BorderSide(color: Theme.of(context).focusColor.withOpacity(0.2))),
@@ -272,13 +272,13 @@ class _LoginWidgetState extends State<LoginWidget> {
                               validator: (input) => !passwordValidation(input!) || input.length < 8 ? S.of(context).should_password_input : null,
                               obscureText: obscureText,
                               keyboardType: TextInputType.text,
-                              decoration: InputDecoration(
-                                labelText: "Password",
-                                labelStyle: TextStyle(color: Theme.of(context).accentColor),
+                                decoration: InputDecoration(
+                                  labelText: "Password",
+                                  labelStyle: TextStyle(color: Theme.of(context).colorScheme.secondary),
                                 contentPadding: EdgeInsets.all(12),
                                 hintText: '••••••••••••',
                                 hintStyle: TextStyle(color: Theme.of(context).focusColor.withOpacity(0.7)),
-                                prefixIcon: Icon(Icons.lock_outline, color: Theme.of(context).accentColor),
+                                prefixIcon: Icon(Icons.lock_outline, color: Theme.of(context).colorScheme.secondary),
                                 suffixIcon: GestureDetector(
                                   onTap: () {
                                     setState(() {
@@ -312,7 +312,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                                 'Login',
                                 style: TextStyle(color: Theme.of(context).primaryColor),
                               ),
-                              color: Theme.of(context).accentColor,
+                              color: Theme.of(context).colorScheme.secondary,
                               onPressed: () {
                                 _onLoginButtonPressed();
                               },
@@ -323,13 +323,13 @@ class _LoginWidgetState extends State<LoginWidget> {
                                 'Login with OTP',
                                 style: TextStyle(color: Theme.of(context).primaryColor),
                               ),
-                              color: Theme.of(context).accentColor,
+                              color: Theme.of(context).colorScheme.secondary,
                               onPressed: () {
                                 _onLoginOTPButtonPressed();
                               },
                             ),
                             SizedBox(height: 25),
-                            FlatButton(
+                            TextButton(
                               onPressed: () {
                                 Navigator.of(context).pushReplacement(
                                   MaterialPageRoute(
@@ -337,10 +337,10 @@ class _LoginWidgetState extends State<LoginWidget> {
                                   ),
                                 );
                               },
-                              textColor: Theme.of(context).hintColor,
+                              style: TextButton.styleFrom(foregroundColor: Theme.of(context).hintColor),
                               child: Text('I forgot password ?'),
                             ),
-                            FlatButton(
+                            TextButton(
                               onPressed: () {
                                 Navigator.of(context).pushReplacement(
                                   MaterialPageRoute(
@@ -348,10 +348,10 @@ class _LoginWidgetState extends State<LoginWidget> {
                                   ),
                                 );
                               },
-                              textColor: Theme.of(context).hintColor,
+                              style: TextButton.styleFrom(foregroundColor: Theme.of(context).hintColor),
                               child: Text('Create an account'),
                             ),
-                            FlatButton(
+                            TextButton(
                               onPressed: () {
                                 Navigator.of(context).pushReplacement(
                                   MaterialPageRoute(
@@ -361,7 +361,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                                   ),
                                 );
                               },
-                              textColor: Theme.of(context).hintColor,
+                              style: TextButton.styleFrom(foregroundColor: Theme.of(context).hintColor),
                               child: Text('Verify account'),
                             ),
                           ],

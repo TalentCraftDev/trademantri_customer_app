@@ -50,10 +50,10 @@ class KeicyDropDownFormField extends FormField<dynamic> {
     Color? iconEnabledColor,
     Color? iconDisabledColor,
     bool isImportant = false,
-  }) : super(
+  }) :         super(
           key: key,
           initialValue: value,
-          autovalidate: autovalidate,
+          autovalidateMode: autovalidate ? AutovalidateMode.always : AutovalidateMode.disabled,
           validator: (value) {
             isDoneValidate = true;
             if (onValidateHandler != null) return onValidateHandler(value);
