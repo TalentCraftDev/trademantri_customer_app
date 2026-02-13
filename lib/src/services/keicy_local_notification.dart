@@ -81,7 +81,7 @@ class KeicyLocalNotification {
       );
 
       var result = await flutterLocalNotificationsPlugin.initialize(
-        _initializationSettings!,
+        settings: _initializationSettings!,
         onDidReceiveNotificationResponse: (NotificationResponse response) async {
           final String? payload = response.payload;
           if (payload != null) {
@@ -208,19 +208,19 @@ class KeicyLocalNotification {
       if (receivedNotification.title!.toLowerCase().contains("reward points")) {
         Future.delayed(Duration(seconds: 3), () {
           flutterLocalNotificationsPlugin.show(
-            channelName.hashCode,
-            receivedNotification.title,
-            receivedNotification.body,
-            platformChannelSpecifics,
+            id: channelName.hashCode,
+            title: receivedNotification.title,
+            body: receivedNotification.body,
+            notificationDetails: platformChannelSpecifics,
             payload: receivedNotification.payload,
           );
         });
       } else {
         await flutterLocalNotificationsPlugin.show(
-          channelName.hashCode,
-          receivedNotification.title,
-          receivedNotification.body,
-          platformChannelSpecifics,
+          id: channelName.hashCode,
+          title: receivedNotification.title,
+          body: receivedNotification.body,
+          notificationDetails: platformChannelSpecifics,
           payload: receivedNotification.payload,
         );
       }

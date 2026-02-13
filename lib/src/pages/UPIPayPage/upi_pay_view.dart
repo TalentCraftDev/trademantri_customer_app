@@ -118,7 +118,7 @@ class _UPIPayViewState extends State<UPIPayView> {
 
     Map<String, dynamic> upiOptions = parseIntent(intent!);
 
-    final UpiTransactionResponse response = await UpiPay.initiateTransaction(
+    final UpiTransactionResponse response = await UpiPay().initiateTransaction(
       amount: upiOptions["am"],
       app: app.upiApplication,
       receiverName: upiOptions["pn"],
@@ -328,7 +328,7 @@ class _UPIPayViewState extends State<UPIPayView> {
             if (selectedTab == "apps")
               Expanded(
                 child: FutureBuilder<List<ApplicationMeta>>(
-                  future: UpiPay.getInstalledUpiApplications(
+                  future: UpiPay().getInstalledUpiApplications(
                     statusType: UpiApplicationDiscoveryAppStatusType.all,
                   ),
                   builder: (context, snapshot) {

@@ -1,0 +1,12 @@
+// Fix "Namespace not specified" for Flutter plugin subprojects (e.g. android_intent) with AGP 8+
+// Apply this from root build.gradle.kts so library plugins get a namespace before variant build.
+subprojects { subproject ->
+    subproject.plugins.withId("com.android.library") {
+        def libExt = subproject.extensions.findByName("android")
+        if (libExt != null && (libExt.namespace == null || libExt.namespace.isEmpty())) {
+            libExt.namespace = subproject.name == "android_intent"
+                ? "io.flutter.plugins.androidintent"
+                : "io.flutter.plugins." + subproject.name.replace("-", "_")
+        }
+    }
+}

@@ -37,22 +37,22 @@ class ProductItemDetailPage extends StatelessWidget {
       }
 
       return StreamBuilder2<dynamic, dynamic>(
-        streams: Tuple2(storeStream, itemStream),
+        streams: StreamTuple2(storeStream, itemStream),
         builder: (context, snapshots) {
-          if (!snapshots.item1.hasData || !snapshots.item2.hasData) {
+          if (!snapshots.snapshot1.hasData || !snapshots.snapshot2.hasData) {
             return Scaffold(body: Center(child: CupertinoActivityIndicator()));
           }
           if (type == "products") {
             return ProductDetailView(
-              storeModel: StoreModel.fromJson(snapshots.item1.data["data"]),
-              productModel: ProductModel.fromJson(snapshots.item2.data["data"]),
+              storeModel: StoreModel.fromJson(snapshots.snapshot1.data["data"]),
+              productModel: ProductModel.fromJson(snapshots.snapshot2.data["data"]),
               type: type,
               isForCart: isForCart,
             );
           } else {
             return ServiceDetailView(
-              storeModel: StoreModel.fromJson(snapshots.item1.data["data"]),
-              serviceModel: ServiceModel.fromJson(snapshots.item2.data["data"]),
+              storeModel: StoreModel.fromJson(snapshots.snapshot1.data["data"]),
+              serviceModel: ServiceModel.fromJson(snapshots.snapshot2.data["data"]),
               type: type,
               isForCart: isForCart,
             );

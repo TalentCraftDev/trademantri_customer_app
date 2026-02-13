@@ -962,19 +962,17 @@ class _DrawerWidgetState extends State<DrawerWidget> {
       if (!otherCredsData.containsKey('community')) {
         return;
       }
-      await launch(
-        otherCredsData['community']['login_url'],
-        customTabsOption: CustomTabsOption(
-          toolbarColor: config.Colors().mainColor(1),
-          enableDefaultShare: true,
-          enableUrlBarHiding: true,
-          showPageTitle: true,
-          extraCustomTabs: const <String>[
-            'org.mozilla.firefox',
-            'com.microsoft.emmx',
-          ],
+      await launchUrl(
+        Uri.parse(otherCredsData['community']['login_url']),
+        customTabsOptions: CustomTabsOptions(
+          colorSchemes: CustomTabsColorSchemes.defaults(
+            toolbarColor: config.Colors().mainColor(1),
+          ),
+          shareState: CustomTabsShareState.on,
+          urlBarHidingEnabled: true,
+          showTitle: true,
         ),
-        safariVCOption: SafariViewControllerOption(
+        safariVCOptions: SafariViewControllerOptions(
           preferredBarTintColor: Theme.of(context).primaryColor,
           preferredControlTintColor: Colors.white,
           barCollapsingEnabled: true,

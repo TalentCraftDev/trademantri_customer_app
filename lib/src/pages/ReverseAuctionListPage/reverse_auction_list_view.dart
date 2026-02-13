@@ -4,7 +4,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_logs/flutter_logs.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:time_picker_widget/time_picker_widget.dart';
+// import 'package:time_picker_widget/time_picker_widget.dart';
 import 'package:trapp/config/config.dart';
 import 'package:provider/provider.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
@@ -463,7 +463,7 @@ class _ReverseAuctionListViewState extends State<ReverseAuctionListView> with Si
                             );
                           },
                           changeEndDateHandler: () {
-                            _selectPickupDateTimeHandler(json.decode(json.encode(reverseAuctionData)), "biddingEnd");
+                            // _selectPickupDateTimeHandler(json.decode(json.encode(reverseAuctionData)), "biddingEnd");
                           },
                         );
                       },
@@ -475,43 +475,43 @@ class _ReverseAuctionListViewState extends State<ReverseAuctionListView> with Si
     );
   }
 
-  void _selectPickupDateTimeHandler(Map<String, dynamic> reverseAuctionData, String type) async {
-    DateTime? selecteDate = await showDatePicker(
-      context: context,
-      initialDate: DateTime.now(),
-      firstDate: DateTime(DateTime.now().year),
-      lastDate: DateTime(DateTime.now().year, DateTime.now().month + 3, 1).subtract(Duration(days: 1)),
-      selectableDayPredicate: (date) {
-        if (date.isBefore(DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day))) return false;
-        if (date.isAfter(DateTime(DateTime.now().year, DateTime.now().month + 2, DateTime.now().day))) return false;
-        return true;
-      },
-    );
-    if (selecteDate == null) return;
+  // void _selectPickupDateTimeHandler(Map<String, dynamic> reverseAuctionData, String type) async {
+  //   DateTime? selecteDate = await showDatePicker(
+  //     context: context,
+  //     initialDate: DateTime.now(),
+  //     firstDate: DateTime(DateTime.now().year),
+  //     lastDate: DateTime(DateTime.now().year, DateTime.now().month + 3, 1).subtract(Duration(days: 1)),
+  //     selectableDayPredicate: (date) {
+  //       if (date.isBefore(DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day))) return false;
+  //       if (date.isAfter(DateTime(DateTime.now().year, DateTime.now().month + 2, DateTime.now().day))) return false;
+  //       return true;
+  //     },
+  //   );
+  //   if (selecteDate == null) return;
 
-    TimeOfDay? time = await showCustomTimePicker(
-      context: context,
-      onFailValidation: (context) => FlutterLogs.logWarn(
-        "reverse_auction_list_view",
-        "_selectPickupDateTimeHandler",
-        "Unavailable selection",
-      ),
-      initialTime: TimeOfDay(hour: TimeOfDay.now().hour, minute: TimeOfDay.now().minute),
-    );
+  //   TimeOfDay? time = await showCustomTimePicker(
+  //     context: context,
+  //     onFailValidation: (context) => FlutterLogs.logWarn(
+  //       "reverse_auction_list_view",
+  //       "_selectPickupDateTimeHandler",
+  //       "Unavailable selection",
+  //     ),
+  //     initialTime: TimeOfDay(hour: TimeOfDay.now().hour, minute: TimeOfDay.now().minute),
+  //   );
 
-    if (time == null) return;
-    selecteDate = selecteDate.add(Duration(hours: time.hour, minutes: time.minute));
-    setState(() {
-      if (!selecteDate!.isUtc) selecteDate = selecteDate!.toUtc();
+  //   if (time == null) return;
+  //   selecteDate = selecteDate.add(Duration(hours: time.hour, minutes: time.minute));
+  //   setState(() {
+  //     if (!selecteDate!.isUtc) selecteDate = selecteDate!.toUtc();
 
-      if (type == "biddingStart") {
-        reverseAuctionData["biddingStartDateTime"] = selecteDate!.toUtc().toIso8601String();
-      } else if (type == "biddingEnd") {
-        reverseAuctionData["biddingEndDateTime"] = selecteDate!.toUtc().toIso8601String();
-      }
-      _changeEndDateHandler(reverseAuctionData);
-    });
-  }
+  //     if (type == "biddingStart") {
+  //       reverseAuctionData["biddingStartDateTime"] = selecteDate!.toUtc().toIso8601String();
+  //     } else if (type == "biddingEnd") {
+  //       reverseAuctionData["biddingEndDateTime"] = selecteDate!.toUtc().toIso8601String();
+  //     }
+  //     _changeEndDateHandler(reverseAuctionData);
+  //   });
+  // }
 
   void _detailCallback(Map<String, dynamic> reverseAuctionData) async {
     _reverseAuctionProvider!.removeListener(_reverseAuctionProviderListener);
